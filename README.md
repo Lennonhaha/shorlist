@@ -6,8 +6,8 @@ post-quantum ones that replace them.**
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23974515.svg)](https://doi.org/10.5281/zenodo.23974515)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
-[![Version 0.3.1](https://img.shields.io/badge/version-0.3.1-informational.svg)](VERSION)
-[![Rows: 2099](https://img.shields.io/badge/rows-2099-success.svg)](forms/)
+[![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-informational.svg)](VERSION)
+[![Rows: 2121](https://img.shields.io/badge/rows-2121-success.svg)](forms/)
 [![ci](https://github.com/shorlist/shorlist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shorlist/shorlist/actions/workflows/ci.yml)
 
 For **scanner vendors**, who want to show what their tool recognises against a public list,
@@ -29,18 +29,18 @@ or loses nothing on the quantum axis for a weak or a defect row.
 
 ```mermaid
 flowchart LR
-    C["ShorList v0.3.1<br/>2099 rows, a primary source on each"] --> Q["quantum<br/>1601 rows (172 decoys)<br/>Shor-vulnerable + post-quantum"]
+    C["ShorList v0.4.0<br/>2121 rows, a primary source on each"] --> Q["quantum<br/>1623 rows (180 decoys)<br/>Shor-vulnerable + post-quantum"]
     C --> W["weak<br/>311 rows (31 decoys)<br/>SHA-1, MD5, 3DES, RSA-1024 …"]
     C --> D["defect<br/>187 rows (25 decoys)<br/>misuse, scored on the CWE"]
 ```
 
-Version **0.3.1** · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
+Version **0.4.0** · data **CC BY 4.0** · generator **Apache-2.0** · DOI [10.5281/zenodo.23974515](https://doi.org/10.5281/zenodo.23974515)
 (all versions).
 
 **Contents:** [Quick start](#quick-start) · [Use it](#use-it) · [Why](#why) ·
 [The unit of measure](#the-unit-of-measure) · [What it does not measure](#what-it-does-not-measure) ·
-[Scope of v0.3](#scope-of-v03) · [A row](#a-row) · [Running the generator](#running-the-generator) ·
-[Results](#results) · [What changed in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
+[Scope of v0.4](#scope-of-v04) · [A row](#a-row) · [Running the generator](#running-the-generator) ·
+[Results](#results) · [What changed in 0.4.0](#what-changed-in-040) · [in 0.3.1](#what-changed-in-031) · [in 0.3.0](#what-changed-in-030) · [Contributing rows](#contributing-rows) ·
 [Conflict of interest](#conflict-of-interest) · [Citing](#citing) · [Licences](#licences)
 
 ## Quick start
@@ -60,9 +60,9 @@ way; see [Running the generator](#running-the-generator) for the full options.
 - **Score your scanner**: write or pick an adapter and run the generator, as in
   [Quick start](#quick-start) and [Adding a scanner](#adding-a-scanner).
 - **Filter to your stack**: run only the rows for your languages and products. *Planned; not
-  in v0.3.1.*
+  in v0.4.0.*
 - **Add it to CI**: a GitHub Action that scores a scanner on every pull request. *Planned; not
-  in v0.3.1.*
+  in v0.4.0.*
 
 ## Why
 
@@ -124,9 +124,9 @@ broken down by `form_kind`, family and language or product.
   Misuse that depends on data flow across functions or files (a key that reaches
   `Cipher.init` from a constant three calls away, an IV reused across messages at run
   time) is not in the catalogue.
-- **Only algorithms named on the literal's line.** Each row names its algorithm on one line, as
-  a literal or as a named platform constant (`KeyProperties.KEY_ALGORITHM_RSA`). A call site whose
-  algorithm arrives from the caller, a file or a header is not in the catalogue: part of what the
+- **Only algorithms named on the literal's line.** A row names its algorithm on one line, as a
+  literal or as a named platform constant (`KeyProperties.KEY_ALGORITHM_RSA`). Call sites whose
+  algorithm arrives from the caller, a file or a header are not what is measured: part of what the
   taxonomy in *What Runs vs. What Could Run* (Zenodo, 2026,
   [10.5281/zenodo.24063103](https://doi.org/10.5281/zenodo.24063103)) calls context-dependent (L3),
   where the code does not bound the set of values.
@@ -138,14 +138,14 @@ broken down by `form_kind`, family and language or product.
   that misses the classical half (the X25519 in X25519MLKEM768) loses nothing. None of the 43
   key and certificate file rows (`file_format`) is a hybrid or composite key.
 
-## Scope of v0.3
+## Scope of v0.4
 
-2099 rows, every one checked against a primary source; 76 more wait in
+2121 rows, every one checked against a primary source; 76 more wait in
 [`candidates/`](candidates/) (no primary source yet, or no family in the vocabulary).
 
 | axis | rows | positive | decoys | families |
 |---|---|---|---|---|
-| quantum | 1601 | 1429 | 172 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
+| quantum | 1623 | 1443 | 180 | RSA, DSA, DH, EC, ECDSA, ECDH, EdDSA, X25519, X448, ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS |
 | weak | 311 | 280 | 31 | SHA-1, MD5, MD4, DES, 3DES, RC4, RC2, and weak parameters of quantum families (RSA-1024, DH-1024, P-192 …) |
 | defect | 187 | 162 | 25 | 14 CWE classes, e.g. CWE-327 (ECB, old TLS), CWE-321 (hard-coded key), CWE-295 (certificate validation off), CWE-780 (RSA without OAEP), CWE-916 (too few iterations), CWE-323 (nonce reuse) |
 
@@ -164,7 +164,7 @@ coincurve, node-rsa, elliptic, noble ed25519 and secp256k1, the RustCrypto `rsa`
 studies), each with the paper and a primary definition as sources; `defect.taxonomy` names
 the same class in those benchmarks.
 
-**Known not covered in v0.3:** misuse that needs data flow (see above); families with no
+**Known not covered in v0.4:** misuse that needs data flow (see above); families with no
 entry in the vocabulary yet (Streamlined NTRU Prime, pre-standard Kyber names, SM2/SM3/SM4,
 GOST, Blowfish, IDEA, bcrypt/scrypt/Argon2); vendor network configuration beyond a few
 FortiOS, Junos, Cisco IOS XE, MikroTik and F5 lines; binaries and archives; what is inside an HSM
@@ -285,7 +285,7 @@ a use anywhere in the planted tree is a `false_alarm`; reporting it as *not* a u
 ban) is correct. A PQC-washing decoy counts only a post-quantum family as a false alarm: its
 code is a classical use, and reporting that is correct. The axis belongs to the row, not to its family: a row with a `weakness`
 block is scored on the weak axis even when its family is a quantum one (RSA-1024, DH-1024,
-P-192 …; 38 such rows in 0.3.0, 36 positive and 2 decoys), and a `row_kind: defect` row on the
+P-192 …; 38 such rows, 36 positive and 2 decoys), and a `row_kind: defect` row on the
 defect axis ([`row_axis`](generator/shorlist/catalogue.py)). "In scope" follows the axis: a quantum row counts only quantum families
 (a reported MD5 is ignored), a weak row counts quantum and classically weak families. A
 defect row is scored on the CWE: `hit` when the scanner reports `defect.cwe` on the
@@ -372,7 +372,7 @@ planted as a **running server** in a container, and the scanner is pointed at it
   protocol; 51 of them (39 positive, 12 decoys) can be stood up and scored here. The other 85 are
   cloud or appliance rows, configurations the server rejects, comment decoys, items no adapter
   reports, or items not on the wire (`live --stats`). A network scanner that sees every one of the
-  51 has seen 51 of the catalogue's 2000-odd rows, not the cryptography of the product.
+  51 has seen 51 of the catalogue's 2121 rows, not the cryptography of the product.
 - **TLS 1.2-only items.** SL-2064's `rsa_pkcs1_sha256` is on the wire only in TLS 1.2: RFC 8446
   §4.2.3 defines the RSASSA-PKCS1-v1_5 schemes in TLS 1.3 for certificates only, so a client
   offering TLS 1.3 gets alert 40 from that listener, and the reference client retries with TLS 1.2.
@@ -567,8 +567,7 @@ and writes a 1.7 BOM, and writes absent security levels as `0`, while `validate`
 BOM passes. Reported as
 [cyclonedx-dotnet-library#455](https://github.com/CycloneDX/cyclonedx-dotnet-library/issues/455);
 a fix is proposed in
-[#456](https://github.com/CycloneDX/cyclonedx-dotnet-library/pull/456), not merged at the time
-of writing. The declaration adapter reads these fields from the document the tool was given,
+[#456](https://github.com/CycloneDX/cyclonedx-dotnet-library/pull/456), still open on 2026-12-01. The declaration adapter reads these fields from the document the tool was given,
 so the scores above do not depend on the loss.
 
 ## What changed in 0.3.1
@@ -616,9 +615,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one row per pull request, a pr
 source with section and date read, a template that parses, and a decoy where one is
 natural. CI checks the schema and the template syntax. **A row is never rejected because a
 scanner — including the initiator's — does not recognise it**; the qrp-mcp run in CI is
-informational only. Today the maintainer checks every row against its source before it is
-merged; no row has yet had a second, independent reviewer (`reviewed_by` is empty on all rows),
-and such reviews are sought. A row found to
+informational only. Today every row is merged by the maintainer on its primary source, checked
+by sample or by script for the project's own batches; no row has yet had a second, independent
+reviewer (`reviewed_by` is empty on all rows), and such reviews are sought. A row found to
 be wrong is **withdrawn, not deleted**: it stays with `status: withdrawn`, the reason and
 the date, so that what the catalogue once claimed remains on record.
 
@@ -635,7 +634,7 @@ from people with no tie to Elkan Electronic are explicitly sought.
 
 See [`CITATION.cff`](CITATION.cff).
 
-> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.3.1, 2026.
+> Tenev, S. *ShorList: an open catalogue of cryptographic forms*, version 0.4.0, 2026.
 > Zenodo. https://doi.org/10.5281/zenodo.23974515
 
 ## Licences

@@ -62,11 +62,11 @@ template from another benchmark only when its licence allows it, and cite it in 
 
 ## Review
 
-- **What happens today:** the maintainer checks every row against its source before it is
-  merged (does the source say what the row says, is the template minimal, is `expected`
-  right?), and for rows written in the project a script also checks that each `quote` is on
-  the cited page. No row has yet had a reviewer other than that, so no row carries
-  `reviewed_by`.
+- **What happens today:** every row is merged by the maintainer, on its primary source. For
+  batches written in the project the sources were checked before merging, by opening the cited
+  page for a sample of rows and, for some batches, by a script that looks for each `quote` on
+  it; a contributed row is checked against its source by the maintainer. No row has yet had a
+  reviewer other than the maintainer, so no row carries `reviewed_by`.
 - **What we are after:** two reviewers other than the author for every row. Reviewers check the
   source, the template and `expected`, as above, and add themselves to `reviewed_by`. Reviews
   of rows already merged are welcome.
