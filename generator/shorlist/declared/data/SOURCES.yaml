@@ -12,6 +12,18 @@ iana-tls-ciphers:
   csv: https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv
   local: data/iana/tls-parameters-4.csv
   date_read: '2026-11-07'
+iana-tls-sigschemes:
+  title: IANA TLS SignatureScheme registry
+  url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-signaturescheme
+  csv: https://www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv
+  local: data/iana/tls-signaturescheme.csv
+  date_read: '2026-12-01'
+iana-jose-algs:
+  title: IANA JSON Web Signature and Encryption Algorithms registry
+  url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+  csv: https://www.iana.org/assignments/jose/web-signature-encryption-algorithms.csv
+  local: data/iana/web-signature-encryption-algorithms.csv
+  date_read: '2026-12-01'
 openssl-ciphers-V:
   title: OpenSSL 3.5.9 `openssl ciphers -V -stdname ALL:@SECLEVEL=0` in the harness image
   url: https://docs.openssl.org/3.5/man1/openssl-ciphers/

@@ -17,7 +17,8 @@ from .catalogue import ROOT, catalogue_sha256, catalogue_version, load, load_fam
 POSITIVE = ("hit", "parent_only", "wrong_family", "file_only", "miss")
 ERROR = "scanner_error"
 
-RESULT_FORMAT = "0.3"  # 0.2: catalogue.by_axis, axes, per-row axis, fix; 0.3: file_only, scanner_error
+RESULT_FORMAT = "0.4"  # 0.2: catalogue.by_axis, axes, per-row axis, fix; 0.3: file_only, scanner_error;
+# 0.4: name_components per registry row and summary.registry_names (beside the outcome, not in the fingerprint)
 
 
 def plant(row: dict, base: Path, *, fixed: bool = False) -> Path:
@@ -78,6 +79,21 @@ def _axes(scored: list[dict]) -> dict:
             "scanner_error": _errors(defect),
         }
     return out
+
+
+def _registry_names(pos: list[dict]) -> dict:
+    """Quantum positive rows whose literal is a registered name (schema/registries.yaml): how many there
+    are, on how many the scanner reported every quantum family the name decomposes into, and how many of its
+    wrong_family outcomes name only other components of the same name (a TLS suite's authentication
+    algorithm, a hybrid's classical half). Beside the outcome; not part of it."""
+    named = [s for s in pos if "name_components" in s]
+    return {
+        "n": len(named),
+        "all_components_reported": sum(bool(s["name_components"]["in_scope"]) and
+                                       s["name_components"]["reported"] == s["name_components"]["in_scope"] for s in named),
+        "wrong_family_on_a_component": sum(s["outcome"] == "wrong_family" and
+                                           set(s["reported_as_use"]) <= set(s["name_components"]["in_scope"]) for s in named),
+    }
 
 
 def fingerprint(cat_sha: str, gen_version: str, scanner_version: str, scored: list[dict]) -> str:
@@ -213,6 +229,7 @@ def assemble(root: Path, scanner: dict, scored: list[dict], raw: dict, run_meta:
             "role_ok": {"true": sum(s["role_ok"] is True for s in pos), "false": sum(s["role_ok"] is False for s in pos)},
             "size_ok": {"true": sum(s["size_ok"] is True for s in pos), "false": sum(s["size_ok"] is False for s in pos)},
             "scanner_error": _errors(quantum),
+            "registry_names": _registry_names(pos),
         },
         "scanner_error": errors,
         "axes": _axes(scored),
@@ -236,6 +253,11 @@ def markdown(result: dict) -> str:
     L += ["| positive forms | hit | parent only | wrong family | file only (no line; not a hit) | miss | decoys | ok | false alarm |",
           "|---|---|---|---|---|---|---|---|---|",
           f"| {p['n']} | {p['hit']} | {p['parent_only']} | {p['wrong_family']} | {p.get('file_only', 0)} | {p['miss']} | {d['n']} | {d['ok']} | {d['false_alarm']} |", ""]
+    rn = result["summary"].get("registry_names")
+    if rn and rn["n"]:
+        L += [f"Registered names ({rn['n']} positive rows whose literal is a name in schema/registries.yaml): every quantum "
+              f"component of the name reported on {rn['all_components_reported']}; wrong family that is another "
+              f"component of the same name on {rn['wrong_family_on_a_component']} (beside the outcome, not part of it).", ""]
     err = result.get("scanner_error", {"n": 0})
     if err["n"]:
         L += [f"**{err['n']} row(s) not scored (scanner_error)**, left out of every figure: {', '.join(err['ids'])}", ""]

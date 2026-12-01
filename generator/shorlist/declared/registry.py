@@ -2,6 +2,9 @@
 
     data/iana/tls-parameters-8.csv   IANA TLS Supported Groups, read 2026-11-07
     data/iana/tls-parameters-4.csv   IANA TLS Cipher Suites, read 2026-11-07
+    data/iana/tls-signaturescheme.csv, data/iana/web-signature-encryption-algorithms.csv
+                                     IANA TLS SignatureScheme and JOSE algorithms, read 2026-12-01 (used by
+                                     shorlist.registries, not by the declaration axis)
     data/openssl-3.5.9-ciphers-V-stdname.txt
                                      `openssl ciphers -V -stdname ALL:@SECLEVEL=0` in the harness image
                                      (OpenSSL name <-> IANA name <-> code point), read 2026-11-07
@@ -29,6 +32,14 @@ SOURCES = {
                          "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4",
                          "csv": "https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv",
                          "local": "data/iana/tls-parameters-4.csv", "date_read": "2026-11-07"},
+    "iana-tls-sigschemes": {"title": "IANA TLS SignatureScheme registry",
+                            "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-signaturescheme",
+                            "csv": "https://www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv",
+                            "local": "data/iana/tls-signaturescheme.csv", "date_read": "2026-12-01"},
+    "iana-jose-algs": {"title": "IANA JSON Web Signature and Encryption Algorithms registry",
+                       "url": "https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms",
+                       "csv": "https://www.iana.org/assignments/jose/web-signature-encryption-algorithms.csv",
+                       "local": "data/iana/web-signature-encryption-algorithms.csv", "date_read": "2026-12-01"},
     "openssl-ciphers-V": {"title": "OpenSSL 3.5.9 `openssl ciphers -V -stdname ALL:@SECLEVEL=0` in the harness image",
                           "url": "https://docs.openssl.org/3.5/man1/openssl-ciphers/",
                           "local": "data/openssl-3.5.9-ciphers-V-stdname.txt", "date_read": "2026-11-07"},

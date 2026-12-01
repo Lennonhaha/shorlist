@@ -1,0 +1,188 @@
+# Registered identifiers, read by rule rather than listed as whole strings.
+#
+# Each registry below is a dated local copy of an IANA CSV. Every assigned name in it is decomposed into the
+# algorithms it names (its components), by the rule given here and the standard that defines the naming. A
+# component is a family of schema/families.yaml, with the parameter and size the name pins; a part of a name
+# that is outside the vocabulary (CAMELLIA, GOST, SM2, ...) is kept as an `unnamed` token, never guessed.
+# The generator reads this file (generator/shorlist/registries.py): `python -m shorlist registries` prints how
+# many names each registry has, how many decompose, and how many the catalogue has rows for; `validate` checks
+# that every registry_id row's expected family (and size) is one of its name's components.
+#
+# Method: decomposition rather than enumeration, as in "Defensive Publication: CBOM Identifier Decomposition
+# and Multi-Device Read By Epoch Invariants" (Zenodo, 2026, https://doi.org/10.5281/zenodo.24687657), which
+# measured a scanner against ShorList. This file is our own rule set for the catalogue, written from the
+# registries and RFCs named below; it does not copy that tool's tables.
+#
+# Component fields: family (null for an unnamed token), part, parameter, size. `\g<name>` in a value is the
+# named group of the rule's `match`.
+format: shorlist-registries/0.1
+
+registries:
+  tls-cipher-suites:
+    title: IANA TLS Cipher Suites registry
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4
+    csv: https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv
+    local: generator/shorlist/declared/data/iana/tls-parameters-4.csv
+    sha256: 949ed87e901bb77314a96ad5a7b78c0b4b38ec56d16425efa2057a2efbd1570f
+    date_read: '2026-11-07'
+    name_column: 1
+    rule_source: >-
+      RFC 5246 Appendix A.5 and C (TLS_<key exchange>[_<authentication>][_EXPORT]_WITH_<cipher>_<MAC>), RFC 8446
+      Appendix B.4 (TLS 1.3: TLS_<AEAD>_<hash>, no key exchange in the suite), RFC 8422 section 6 (ECDH/ECDHE
+      suites), RFC 4279 and RFC 5489 (PSK), RFC 5054 (SRP), RFC 2712 (KRB5), RFC 8492 (ECCPWD), RFC 9189 (GOST)
+    not_algorithms: [TLS_EMPTY_RENEGOTIATION_INFO_SCSV, TLS_FALLBACK_SCSV]  # signalling values, RFC 5746, RFC 7507
+    key_exchange:  # the part between TLS_ and _WITH_; longest key first
+      RSA: [{family: RSA, part: key_exchange}]
+      RSA_EXPORT: [{family: RSA, part: key_exchange}]
+      RSA_PSK: [{family: RSA, part: key_exchange}]
+      DH_DSS: [{family: DH, part: key_exchange}, {family: DSA, part: authentication}]
+      DH_DSS_EXPORT: [{family: DH, part: key_exchange}, {family: DSA, part: authentication}]
+      DH_RSA: [{family: DH, part: key_exchange}, {family: RSA, part: authentication}]
+      DH_RSA_EXPORT: [{family: DH, part: key_exchange}, {family: RSA, part: authentication}]
+      DHE_DSS: [{family: DH, part: key_exchange}, {family: DSA, part: authentication}]
+      DHE_DSS_EXPORT: [{family: DH, part: key_exchange}, {family: DSA, part: authentication}]
+      DHE_RSA: [{family: DH, part: key_exchange}, {family: RSA, part: authentication}]
+      DHE_RSA_EXPORT: [{family: DH, part: key_exchange}, {family: RSA, part: authentication}]
+      DHE_PSK: [{family: DH, part: key_exchange}]
+      PSK_DHE: [{family: DH, part: key_exchange}]
+      DH_anon: [{family: DH, part: key_exchange}]
+      DH_anon_EXPORT: [{family: DH, part: key_exchange}]
+      ECDH_ECDSA: [{family: ECDH, part: key_exchange}, {family: ECDSA, part: authentication}]
+      ECDH_RSA: [{family: ECDH, part: key_exchange}, {family: RSA, part: authentication}]
+      ECDH_anon: [{family: ECDH, part: key_exchange}]
+      ECDHE_ECDSA: [{family: ECDH, part: key_exchange}, {family: ECDSA, part: authentication}]
+      ECDHE_RSA: [{family: ECDH, part: key_exchange}, {family: RSA, part: authentication}]
+      ECDHE_PSK: [{family: ECDH, part: key_exchange}]
+      SRP_SHA: [{family: null, part: key_exchange, token: SRP}, {family: SHA-1, part: key_exchange}]
+      SRP_SHA_DSS: [{family: null, part: key_exchange, token: SRP}, {family: SHA-1, part: key_exchange}, {family: DSA, part: authentication}]
+      SRP_SHA_RSA: [{family: null, part: key_exchange, token: SRP}, {family: SHA-1, part: key_exchange}, {family: RSA, part: authentication}]
+      PSK: []
+      'NULL': []
+      KRB5: [{family: null, part: key_exchange, token: KRB5}]
+      KRB5_EXPORT: [{family: null, part: key_exchange, token: KRB5}]
+      ECCPWD: [{family: null, part: key_exchange, token: ECCPWD}]
+      GOSTR341112_256: [{family: null, part: key_exchange, token: GOSTR341112_256}]
+    cipher:  # the start of the part after _WITH_ (or after TLS_ for a TLS 1.3 suite); regex, first match wins
+      - {match: '3DES_EDE_CBC', components: [{family: 3DES, part: cipher}]}
+      - {match: 'DES40_CBC|DES_CBC_40', components: [{family: DES, part: cipher, size: 40}]}
+      - {match: 'DES_CBC', components: [{family: DES, part: cipher, size: 56}]}
+      - {match: 'RC4_(?P<bits>128|40)', components: [{family: RC4, part: cipher, size: '\g<bits>'}]}
+      - {match: 'RC2_CBC_40', components: [{family: RC2, part: cipher, size: 40}]}
+      - {match: 'AES_(?P<bits>128|256)_(?:CBC|GCM|CCM_8|CCM)', components: [{family: AES, part: cipher, size: '\g<bits>'}]}
+      - {match: 'CHACHA20_POLY1305', components: [{family: ChaCha20, part: cipher}]}
+      - {match: 'NULL', components: []}
+      - {match: '(?P<tok>(?:CAMELLIA|ARIA)_(?:128|256)_(?:CBC|GCM)|SEED_CBC|IDEA_CBC|KUZNYECHIK_(?:CTR|MGM)|MAGMA_(?:CTR|MGM)|28147_CNT|SM4_(?:GCM|CCM)|AEGIS_(?:256|128L)|ASCONAEAD128|BELT_CHE256|BASH_PRG_AE2561)', components: [{family: null, part: cipher, token: '\g<tok>'}]}
+    mac:  # what is left after the cipher; '' for an AEAD with no hash in the name
+      '': []
+      'NULL': []
+      MD5: [{family: MD5, part: mac}]
+      SHA: [{family: SHA-1, part: mac}]
+      SHA256: [{family: SHA-2, part: mac, size: 256}]
+      SHA384: [{family: SHA-2, part: mac, size: 384}]
+      SHA512: [{family: SHA-2, part: mac, size: 512}]
+      SM3: [{family: null, part: mac, token: SM3}]
+      ASCONHASH256: [{family: null, part: mac, token: ASCONHASH256}]
+      BELT_HASH: [{family: null, part: mac, token: BELT_HASH}]
+      BASH256: [{family: null, part: mac, token: BASH256}]
+      IMIT: [{family: null, part: mac, token: IMIT}]
+      OMAC: [{family: null, part: mac, token: OMAC}]
+      L: []
+      S: []
+    tls13_integrity_only: {match: 'TLS_(?P<h>SHA256|SHA384)_(?P=h)', components: [{family: SHA-2, part: mac}]}  # RFC 9150
+
+  tls-supported-groups:
+    title: IANA TLS Supported Groups registry
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8
+    csv: https://www.iana.org/assignments/tls-parameters/tls-parameters-8.csv
+    local: generator/shorlist/declared/data/iana/tls-parameters-8.csv
+    sha256: d35959b23d588f8b4daa038788f168227cc1e909500a8a4d8412b0f6aeffbc17
+    date_read: '2026-11-07'
+    name_column: 1
+    rule_source: >-
+      RFC 8422 section 5.1.1 (named curves; a group is ECDH on that curve), RFC 7748 (x25519, x448), RFC 7919
+      (ffdhe<bits>: finite-field DH of that size), FIPS 203 and the IANA description column for MLKEM<n> and the
+      hybrids ("Combining X with Y"), RFC 8734 (brainpool tls13), RFC 9189 (GOST), RFC 8998 (curveSM2)
+    rules:
+      - {match: '(?P<c>sec[pt](?P<bits>\d+)[rk]\d)', components: [{family: ECDH, part: group, parameter: '\g<c>', size: '\g<bits>'}]}
+      - {match: '(?P<c>brainpoolP(?P<bits>\d+)r1)(?:tls13)?', components: [{family: ECDH, part: group, parameter: '\g<c>', size: '\g<bits>'}]}
+      - {match: 'x25519', components: [{family: X25519, part: group, parameter: X25519}]}
+      - {match: 'x448', components: [{family: X448, part: group, parameter: X448}]}
+      - {match: 'ffdhe(?P<bits>\d+)', components: [{family: DH, part: group, parameter: 'ffdhe\g<bits>', size: '\g<bits>'}]}
+      - {match: 'MLKEM(?P<n>512|768|1024)', components: [{family: ML-KEM, part: group, parameter: 'ML-KEM-\g<n>'}]}
+      - {match: 'SecP(?P<bits>256|384)r1MLKEM(?P<n>\d+)', components: [{family: ECDH, part: group, parameter: 'secp\g<bits>r1', size: '\g<bits>'}, {family: ML-KEM, part: group, parameter: 'ML-KEM-\g<n>'}]}
+      - {match: 'X25519MLKEM(?P<n>\d+)|MLKEM(?P<m>\d+)X25519', components: [{family: X25519, part: group, parameter: X25519}, {family: ML-KEM, part: group, parameter: 'ML-KEM-\g<n>\g<m>'}]}
+      - {match: 'MLKEM(?P<n>\d+)X448', components: [{family: X448, part: group, parameter: X448}, {family: ML-KEM, part: group, parameter: 'ML-KEM-\g<n>'}]}
+      - {match: 'curveSM2MLKEM(?P<n>\d+)', components: [{family: null, part: group, token: curveSM2}, {family: ML-KEM, part: group, parameter: 'ML-KEM-\g<n>'}]}
+      - {match: 'X25519Kyber768Draft00 \(OBSOLETE\)', components: [{family: X25519, part: group, parameter: X25519}, {family: null, part: group, token: Kyber768Draft00}]}
+      - {match: 'SecP256r1Kyber768Draft00 \(OBSOLETE\)', components: [{family: ECDH, part: group, parameter: secp256r1, size: 256}, {family: null, part: group, token: Kyber768Draft00}]}
+      - {match: 'arbitrary_explicit_(?:prime|char2)_curves', components: [{family: ECDH, part: group}]}
+      - {match: '(?P<tok>GC(?:256|512)[A-D]|curveSM2|bign-curve(?:256|384|512)v1)', components: [{family: null, part: group, token: '\g<tok>'}]}
+
+  tls-signature-schemes:
+    title: IANA TLS SignatureScheme registry
+    url: https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-signaturescheme
+    csv: https://www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv
+    local: generator/shorlist/declared/data/iana/tls-signaturescheme.csv
+    sha256: df70d06b074d8ef96d978ac83f5b3e232d04b59bb88a986dbc73a2242513dbf9
+    date_read: '2026-12-01'
+    name_column: 1
+    rule_source: >-
+      RFC 8446 section 4.2.3 (rsa_pkcs1_<hash>, ecdsa_<curve>_<hash>, rsa_pss_rsae_/rsa_pss_pss_<hash>, ed25519,
+      ed448, ecdsa_sha1), RFC 9963 (_legacy), RFC 8734 (brainpool tls13), draft-ietf-tls-mldsa (mldsa<n>),
+      draft-reddy-tls-slhdsa (slhdsa_*), RFC 8998, RFC 9367 and draft-kalosha-stb-tls13 (SM2, GOST, bign)
+    rules:
+      - {match: 'rsa_pkcs1_sha1', components: [{family: RSA, part: signature}, {family: SHA-1, part: hash}]}
+      - {match: 'rsa_pkcs1_sha(?P<h>256|384|512)(?:_legacy)?', components: [{family: RSA, part: signature}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'rsa_pss_(?:rsae|pss)_sha(?P<h>256|384|512)', components: [{family: RSA, part: signature}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'ecdsa_sha1', components: [{family: ECDSA, part: signature}, {family: SHA-1, part: hash}]}
+      - {match: 'ecdsa_(?P<c>secp(?P<bits>256|384|521)r1)_sha(?P<h>256|384|512)', components: [{family: ECDSA, part: signature, parameter: '\g<c>', size: '\g<bits>'}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'ecdsa_(?P<c>brainpoolP(?P<bits>256|384|512)r1)tls13_sha(?P<h>256|384|512)', components: [{family: ECDSA, part: signature, parameter: '\g<c>', size: '\g<bits>'}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'ed(?P<p>25519|448)', components: [{family: EdDSA, part: signature, parameter: 'Ed\g<p>'}]}
+      - {match: 'mldsa(?P<n>44|65|87)', components: [{family: ML-DSA, part: signature, parameter: 'ML-DSA-\g<n>'}]}
+      - {match: 'slhdsa_(?P<p>(?:sha2|shake)_(?:128|192|256)[sf])', components: [{family: SLH-DSA, part: signature, parameter: '\g<p>'}]}
+      - {match: '(?P<tok>eccsi_sha256|iso_ibs[12]|iso_chinese_ibs|sm2sig_sm3|gostr34102012_(?:256[a-d]|512[a-c])|bign-with-(?:hbelt|bash384|bash512))', components: [{family: null, part: signature, token: '\g<tok>'}]}
+
+  jose-algorithms:
+    title: IANA JSON Web Signature and Encryption Algorithms registry
+    url: https://www.iana.org/assignments/jose/jose.xhtml#web-signature-encryption-algorithms
+    csv: https://www.iana.org/assignments/jose/web-signature-encryption-algorithms.csv
+    local: generator/shorlist/declared/data/iana/web-signature-encryption-algorithms.csv
+    sha256: db4dc2cc41c50c2e16209dfc463f1ebf3fef6b17b57e634bdd429b40913c5690
+    date_read: '2026-12-01'
+    name_column: 0
+    rule_source: >-
+      RFC 7518 sections 3.1, 4.1 and 5.1 (HS/RS/ES/PS, RSA1_5, RSA-OAEP, A*KW, dir, ECDH-ES, A*GCMKW, PBES2,
+      A*CBC-HS*, A*GCM), RFC 8037 (EdDSA), RFC 8812 (ES256K), RFC 9864 (Ed25519, Ed448), FIPS 204 (ML-DSA-*),
+      the IANA description column for HPKE-* (DHKEM curve and AEAD) and for the WebCrypto names (RS1, HS1,
+      RSA-OAEP-384/512, A*CBC, A*CTR)
+    not_algorithms: [none, dir]  # RFC 7518 3.6 and 4.5: no signature; a direct shared key
+    rules:
+      - {match: 'HS1', components: [{family: HMAC, part: mac}, {family: SHA-1, part: hash}]}
+      - {match: 'HS(?P<h>256|384|512)', components: [{family: HMAC, part: mac}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'RS1', components: [{family: RSA, part: signature}, {family: SHA-1, part: hash}]}
+      - {match: '(?:RS|PS)(?P<h>256|384|512)', components: [{family: RSA, part: signature}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'ES256', components: [{family: ECDSA, part: signature, parameter: P-256, size: 256}, {family: SHA-2, part: hash, size: 256}]}
+      - {match: 'ES384', components: [{family: ECDSA, part: signature, parameter: P-384, size: 384}, {family: SHA-2, part: hash, size: 384}]}
+      - {match: 'ES512', components: [{family: ECDSA, part: signature, parameter: P-521, size: 521}, {family: SHA-2, part: hash, size: 512}]}
+      - {match: 'ES256K', components: [{family: ECDSA, part: signature, parameter: secp256k1, size: 256}, {family: SHA-2, part: hash, size: 256}]}
+      - {match: 'EdDSA', components: [{family: EdDSA, part: signature}]}
+      - {match: 'Ed(?P<p>25519|448)', components: [{family: EdDSA, part: signature, parameter: 'Ed\g<p>'}]}
+      - {match: 'RSA1_5|RSA-OAEP(?:-256|-384|-512)?', components: [{family: RSA, part: key_exchange}]}
+      - {match: 'ECDH-ES', components: [{family: ECDH, part: key_exchange}]}
+      - {match: 'ECDH-ES\+A(?P<b>128|192|256)KW', components: [{family: ECDH, part: key_exchange}, {family: AES, part: key_wrap, size: '\g<b>'}]}
+      - {match: 'A(?P<b>128|192|256)(?:KW|GCMKW|GCM|CBC|CTR)', components: [{family: AES, part: cipher, size: '\g<b>'}]}
+      - {match: 'A(?P<b>128|192|256)CBC-HS(?P<h>256|384|512)', components: [{family: AES, part: cipher, size: '\g<b>'}, {family: HMAC, part: mac}, {family: SHA-2, part: hash, size: '\g<h>'}]}
+      - {match: 'PBES2-HS(?P<h>256|384|512)\+A(?P<b>128|192|256)KW', components: [{family: PBKDF2, part: key_derivation}, {family: HMAC, part: mac}, {family: SHA-2, part: hash, size: '\g<h>'}, {family: AES, part: key_wrap, size: '\g<b>'}]}
+      - {match: 'ML-DSA-(?P<n>44|65|87)', components: [{family: ML-DSA, part: signature, parameter: 'ML-DSA-\g<n>'}]}
+      - {match: 'HPKE-\d+(?:-KE)?', from_description: hpke}
+    hpke:  # read from the description: "... using DHKEM(<curve>, HKDF-SHA<h>) KEM, HKDF-SHA<h> KDF, and <AEAD> AEAD"
+      kem:
+        P-256: {family: ECDH, part: key_exchange, parameter: P-256, size: 256}
+        P-384: {family: ECDH, part: key_exchange, parameter: P-384, size: 384}
+        P-521: {family: ECDH, part: key_exchange, parameter: P-521, size: 521}
+        X25519: {family: X25519, part: key_exchange, parameter: X25519}
+        X448: {family: X448, part: key_exchange, parameter: X448}
+      aead:
+        AES-128-GCM: {family: AES, part: cipher, size: 128}
+        AES-256-GCM: {family: AES, part: cipher, size: 256}
+        ChaCha20Poly1305: {family: ChaCha20, part: cipher}

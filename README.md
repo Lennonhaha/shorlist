@@ -206,6 +206,46 @@ algorithm: the AlgorithmIdentifier in the body does, so the body pins `expected`
 the key size where there is one), still scored on the BEGIN line. They are made by the same
 script and listed in the same two files. SL-3647 is the ML-KEM counterpart of SL-3605.
 
+### Registered names
+
+A registered name such as `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`, `X25519MLKEM768`,
+`ecdsa_secp384r1_sha384` or the JOSE `alg` value `ES256` names several algorithms at once. Since 0.4
+these names are read by rule, not kept as a list of whole strings:
+[`schema/registries.yaml`](schema/registries.yaml) holds, for four IANA registries, the dated local
+copy (URL, date read, sha256) and the rule that decomposes every assigned name into its components
+(family, parameter, size), with the RFC that defines the naming. A part outside the family vocabulary
+(CAMELLIA, GOST, SM2, Kerberos, a pre-standard Kyber) is kept as an unnamed token, not guessed.
+`python -m shorlist registries` prints the table below; `--names <registry>` prints every name with
+its components.
+
+| registry | read | names | decomposed | with a quantum-axis component | of those, with a positive row | catalogue rows citing it |
+|---|---|---|---|---|---|---|
+| IANA TLS Cipher Suites registry | 2026-11-07 | 358 | 358 | 286 | 286 | 375 |
+| IANA TLS Supported Groups registry | 2026-11-07 | 63 | 63 | 52 | 50 | 55 |
+| IANA TLS SignatureScheme registry | 2026-12-01 | 52 | 52 | 37 | 37 | 44 |
+| IANA JSON Web Signature and Encryption Algorithms registry | 2026-12-01 | 67 | 67 | 40 | 40 | 44 |
+
+The two group names with a quantum component and no row are the obsolete pre-standard Kyber hybrids
+(`X25519Kyber768Draft00`, `SecP256r1Kyber768Draft00`); the vocabulary has no pre-standard Kyber.
+
+`validate` checks every `registry_id` row that cites one of these registries: its name must be in the
+dated copy, and its `expected` family (and size, where both pin one) must be one of the name's
+components. A row still expects one family, picked by a fixed rule that a test pins: on the quantum
+axis a suite's key exchange and a hybrid group's post-quantum half, on the weak axis the weak
+primitive. Results carry the rest beside the outcome, not in it: each such row has
+`name_components` (the name's in-scope families and which of them the scanner reported on the
+line), and `summary.registry_names` counts the rows on which every quantum component was reported
+and the `wrong_family` outcomes that are another component of the same name (a suite's RSA
+authentication, a hybrid's X25519 half). So a scanner that reports only the classical half of a hybrid
+or only the authentication of a suite is visible, while the headline figure is computed as before.
+The SSH, IKEv2 and COSE registries are not read by rule yet.
+
+The method, decomposition rather than enumeration, is the one described in *Defensive Publication:
+CBOM Identifier Decomposition and Multi-Device Read By Epoch Invariants* (Zenodo, 2026,
+[10.5281/zenodo.24687657](https://doi.org/10.5281/zenodo.24687657)), which reports measuring a
+scanner against ShorList; the rules here are our own, written from the registries and RFCs they
+cite.
+
 ## Running the generator
 
 Requires Python ≥ 3.10, `pyyaml`, `jsonschema`. No network access is used.

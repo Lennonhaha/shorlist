@@ -7,6 +7,7 @@
     python -m shorlist merge --out result.json [--md result.md] shard-*.json
     python -m shorlist live --adapter ssh-audit --out-dir ../results/live   network axis (live servers)
     python -m shorlist declared --adapter sbom-tools --out-dir ../results/declared   declaration axis
+    python -m shorlist registries [--names REGISTRY]   registered names decomposed by schema/registries.yaml
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from .adapters import ADAPTERS
 from .catalogue import ROOT, load
 from .live import cli as live_cli
 from .declared import cli as declared_cli
+from . import registries
 from .parsecheck import FAIL, check
 from .run import markdown, merge, run
 
@@ -39,8 +41,34 @@ def cmd_validate(args) -> int:
             status, detail = check(r["context_filename"], r["right_template"])
             print(f"{r['id']}  {'(right) ' + r['context_filename']:<16} {status}{('  ' + detail) if detail else ''}")
             bad += status == FAIL
-    print(f"{len(rows)} rows valid against the schema; {bad} template(s) fail the syntax check")
-    return 1 if bad else 0
+    names = registries.check_rows([r for r in rows if r.get("status") != "withdrawn"])
+    for p in names:
+        print(f"registry name: {p}")
+    print(f"{len(rows)} rows valid against the schema; {bad} template(s) fail the syntax check; "
+          f"{len(names)} registry row(s) whose expected family is not a component of the name")
+    return 1 if bad or names else 0
+
+
+def cmd_registries(args) -> int:
+    if args.names:
+        for x in registries.table(args.names):
+            d = x["decomposition"]
+            comps = "NOT DECOMPOSED" if d is None else ", ".join(
+                c["family"] + (f"({c['parameter']})" if c.get("parameter") else "") + (f"/{c['size']}" if c.get("size") else "")
+                for c in d["components"]) + ("; unnamed: " + ", ".join(d["unnamed"]) if d["unnamed"] else "")
+            print(f"{x['name']}\t{comps or '-'}")
+        return 0
+    st = registries.stats(load(args.root), args.root)
+    print("| registry | read | names | decomposed | with a quantum-axis component | of those, with a positive row | catalogue rows citing it |")
+    print("|---|---|---|---|---|---|---|")
+    for s in st.values():
+        print(f"| {s['title']} | {s['date_read']} | {s['names']} | {s['decomposed']} | {s['with_quantum_component']} | "
+              f"{s['quantum_names_with_a_positive_row']} | {s['catalogue_rows']} |")
+    for k, s in st.items():
+        if s["not_decomposed"]:
+            print(f"{k}: not decomposed: {', '.join(s['not_decomposed'])}")
+        print(f"{k}: sha256 {s['sha256']}")
+    return 0
 
 
 def cmd_run(args) -> int:
@@ -96,6 +124,9 @@ def main(argv=None) -> int:
     t = sub.add_parser("table")
     t.add_argument("result")
     t.set_defaults(f=cmd_table)
+    g = sub.add_parser("registries")
+    g.add_argument("--names", choices=sorted(registries.spec()), help="print every name of one registry and its components")
+    g.set_defaults(f=cmd_registries)
     live_cli.add_parser(sub)
     declared_cli.add_parser(sub)
     args = ap.parse_args(argv)

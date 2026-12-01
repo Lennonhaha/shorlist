@@ -18,6 +18,11 @@ Decoy row (negative: true), looking at every record in the planted tree:
     false_alarm   any in-scope family reported as a use, anywhere in the tree
     ok            nothing in scope reported as a use (reporting it as not-a-use is fine)
 
+A positive row whose literal is a name of a registry in schema/registries.yaml also carries name_components:
+the name, the in-scope families it decomposes into (a TLS suite names its key exchange, authentication,
+cipher and MAC; a hybrid group both halves) and which of them were reported as a use on the line. It is
+reported beside the outcome, not folded into it: the outcome still asks for expected.family.
+
 "In scope" depends on the row's axis (catalogue.row_axis), so the axes do not leak:
     quantum   quantum_vulnerable + post_quantum families (a reported AES or MD5 is ignored)
     weak      the quantum families + classically_weak
@@ -33,6 +38,7 @@ from __future__ import annotations
 
 from .adapters.base import Record
 from .catalogue import literal_line, row_axis
+from .registries import row_components
 
 SCOPE = {"quantum": {"quantum"}, "weak": {"quantum", "weak"}}
 
@@ -97,10 +103,16 @@ def score_row(row: dict, records: list[Record], families: dict) -> dict:
             role_ok = any((r.role or families[fam]["role"]) in accept for r in hits)
         if exp["size"] != "undetermined":
             size_ok = any(r.size == exp["size"] for r in hits)
-    return {
+    out = {
         "id": row["id"], "axis": axis, "negative": False, "outcome": outcome,
         "line": line,
         "reported_as_use": sorted({r.family for r in uses}),
         "reported_not_use": sorted({r.family for r in here if not r.is_use}),
         "role_ok": role_ok, "size_ok": size_ok,
     }
+    rc = row_components(row)
+    if rc and rc["name"]:
+        named = sorted({f for f in rc["families"] if families[f]["axis"] in SCOPE[axis]})
+        out["name_components"] = {"name": rc["name"], "in_scope": named,
+                                  "reported": sorted({r.family for r in uses} & set(named))}
+    return out
