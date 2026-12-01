@@ -311,6 +311,16 @@ planted as a **running server** in a container, and the scanner is pointed at it
   Cloud rows (AWS load balancer policies, ACM, cert-manager) and appliance rows (FortiOS, Junos) cannot
   be stood up locally. strongSwan rows are mapped to IKEv2 transform IDs, but none of the adapters
   enumerates IKEv2 proposals.
+- **How much of the catalogue this axis sees.** `wire.yaml` maps 136 of the catalogue's rows to a
+  protocol; 51 of them (39 positive, 12 decoys) can be stood up and scored here. The other 85 are
+  cloud or appliance rows, configurations the server rejects, comment decoys, items no adapter
+  reports, or items not on the wire (`live --stats`). A network scanner that sees every one of the
+  51 has seen 51 of the catalogue's 2000-odd rows, not the cryptography of the product.
+- **TLS 1.2-only items.** SL-2064's `rsa_pkcs1_sha256` is on the wire only in TLS 1.2: RFC 8446
+  §4.2.3 defines the RSASSA-PKCS1-v1_5 schemes in TLS 1.3 for certificates only, so a client
+  offering TLS 1.3 gets alert 40 from that listener, and the reference client retries with TLS 1.2.
+  The misses of sslyze, nmap and Zeek on that row are not from this: none of their adapters reports
+  signature schemes (`live/scanners.py`); testssl.sh, which does, sees it.
 
 ```sh
 cd generator

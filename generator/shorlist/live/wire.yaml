@@ -698,7 +698,7 @@ rows:
     s_server_args:
     - -groups
     - X25519MLKEM768
-    note: the C call's string argument is passed to `openssl s_server -groups`, which hands it to the same OpenSSL function (SSL_CTX_set1_groups_list); the C file itself is not compiled
+    note: the C call's string argument is passed to `openssl s_server -groups`, which hands it to the same OpenSSL function (SSL_CTX_set1_groups_list); the C file itself is not compiled. The listener accepts no other group, so a scanner that does not offer X25519MLKEM768 gets alert 40 (handshake_failure); that is a scanner without the hybrid, not a listener that is down
     items:
     - kind: group
       code: '0x11EC'
@@ -781,7 +781,7 @@ rows:
     s_server_args:
     - -sigalgs
     - RSA+SHA256
-    note: the C call's string argument is passed to `openssl s_server -sigalgs`, which hands it to the same OpenSSL function (SSL_CTX_set1_sigalgs_list); the C file itself is not compiled
+    note: the C call's string argument is passed to `openssl s_server -sigalgs`, which hands it to the same OpenSSL function (SSL_CTX_set1_sigalgs_list); the C file itself is not compiled. rsa_pkcs1_sha256 is on the wire only in TLS 1.2; RFC 8446 section 4.2.3 allows RSASSA-PKCS1-v1_5 in TLS 1.3 only in certificates, not in CertificateVerify, so a client that offers TLS 1.3 (alone or by default) gets alert 40 (handshake_failure) from this listener, checked with OpenSSL 3.5.9 and 3.0.13. The item is expected seen by a scanner that offers TLS 1.2; the reference client falls back to `-tls1_2` (probe.py)
     items:
     - kind: sigalg
       code: '0x0401'
