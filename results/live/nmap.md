@@ -1,6 +1,6 @@
-**Of 37 positive rows planted as live servers from ShorList 0.3.0, nmap 7.98 reports the expected wire item for 32; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.**
+**Of 37 positive rows planted as live servers from ShorList 0.4.0, nmap 7.98 reports the expected wire item for 32; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.**
 
-wire.yaml sha256 `01304235d689247f…` · catalogue 0.3.0 sha256 `084dce514b73060b…` · generator 0.3.0 · fingerprint `7ff4c2edf36fda4d…`
+wire.yaml sha256 `7237c18fc8a91d32…` · catalogue 0.4.0 sha256 `d047b6a86167b740…` · generator 0.4.0 · fingerprint `f8e5ccb1d70564cf…`
 
 | positive rows | hit | miss | false alarm | decoys | ok | false alarm |
 |---|---|---|---|---|---|---|

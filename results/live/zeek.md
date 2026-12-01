@@ -1,6 +1,6 @@
-**Of 37 positive rows planted as live servers from ShorList 0.3.0, zeek 8.0.11 reports the expected wire item for 33; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored. Passive: only the values negotiated in one broad handshake by the reference client are visible to it, not the server's offer.**
+**Of 37 positive rows planted as live servers from ShorList 0.4.0, zeek 8.0.11 reports the expected wire item for 33; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored. Passive: only the values negotiated in one broad handshake by the reference client are visible to it, not the server's offer.**
 
-wire.yaml sha256 `01304235d689247f…` · catalogue 0.3.0 sha256 `084dce514b73060b…` · generator 0.3.0 · fingerprint `ef4c71b1d4f5b400…`
+wire.yaml sha256 `7237c18fc8a91d32…` · catalogue 0.4.0 sha256 `d047b6a86167b740…` · generator 0.4.0 · fingerprint `0ff86ce48e46398d…`
 
 | positive rows | hit | miss | false alarm | decoys | ok | false alarm |
 |---|---|---|---|---|---|---|

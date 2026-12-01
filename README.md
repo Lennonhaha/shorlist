@@ -101,7 +101,7 @@ A **form** is one way an algorithm appears in text:
 Half of the value is in the **decoys** (`negative: true`): text that names an algorithm
 but is not a use of it — a ban list, a comment, a log string, a switch set to off, an
 OpenSSH `-` removal list, or (since 0.4) *PQC-washing*: class names, variables and docstrings that
-say ML-KEM or ML-DSA on code that is X25519, ECDH or ECDSA (SL-7250 to SL-7257, in Python, Java, Go
+say ML-KEM or ML-DSA on code that is X25519, ECDH, ECDSA or an EC key pair (SL-7250 to SL-7257, in Python, Java, Go
 and Node.js). Decoys measure false alarms, not only misses.
 
 A result reads, verbatim:
@@ -393,68 +393,89 @@ Results are in [`results/live/`](results/live/).
 
 ## Results
 
-Measured on ShorList 0.3.0, catalogue sha256 `084dce514b73060b…`, with the same scanner versions
-as on 0.2.0 (qci-pqc, new in 0.3.1, was not measured on 0.2.0). The 0.2.0 results stay in
-[`results/v0.2.0/`](results/v0.2.0/), the v0.1 results (30 rows, quantum axis only) in
-[`results/v0.1.1/`](results/v0.1.1/).
+Measured on ShorList 0.4.0, catalogue sha256 `d047b6a86167b740…`, generator 0.4.0, with the same
+scanner versions as on 0.3.x, on 2026-12-01; cbom-tools 0.3.3 is new. Semgrep and cdxgen were not
+re-run for 0.4.0 (they run on GitHub's runners, see below): their rows are the 0.3.0 results, on
+the 2099 rows of 0.3.0, and are marked so. The 0.3.0 results stay in
+[`results/v0.3.0/`](results/v0.3.0/), the 0.2.0 results in [`results/v0.2.0/`](results/v0.2.0/), the
+v0.1 results (30 rows, quantum axis only) in [`results/v0.1.1/`](results/v0.1.1/).
 
-For each scanner re-run here from 0.2.0, the 2035 rows that 0.2.0 already had got the same outcome as on
-0.2.0, row by row; every change in a figure comes from the 64 new rows.
+For each scanner re-run here from 0.3.0, the 2099 rows that 0.3.0 already had got the same outcome
+as on 0.3.0, row by row; every change in a figure comes from the 22 new rows.
 
 A 0 here means the tool reported none of these forms in this setup; it is not a judgement of the tool for its own purpose.
 
 ### Source-code scanners
 
-Rows per axis: quantum 1429 positive and 172 decoys, weak 280 and 31, defect 162 and 25 (2099
+Rows per axis: quantum 1443 positive and 180 decoys, weak 280 and 31, defect 162 and 25 (2121
 in all; the weak axis includes the 38 quantum-family rows with a `weakness` block, see
 [Scoring](#running-the-generator)).
 
-Quantum axis: 1429 positive forms, 172 decoys. **Without registry rows** leaves out the 552
+Quantum axis: 1443 positive forms, 180 decoys. **Without registry rows** leaves out the 552
 `registry_id` rows (IANA TLS, SSH, IKEv2, JOSE and COSE identifiers): a tool that builds its
-name tables from the same registries finds them by construction, so the remaining 877 rows
+name tables from the same registries finds them by construction, so the remaining 891 rows
 are the fairer comparison. Both columns are always given.
 
-| scanner | quantum: hit / 1429 | without registry rows: hit / 877 | decoys reported as a use / 172 | parent only | weak: hit / 280 (false alarm / 31) | defect: hit / 162 | result |
-|---|---|---|---|---|---|---|---|
-| qrp-mcp 0.44.0 | 1130 | 642 | 26 | 57 | 247 (0) | 0 | [md](results/v0.3.0/qrp-mcp-0.44.0.md) |
-| CSNP CryptoScan v1.5.0 | 266 | 207 | 47 | 139 | 123 (14) | 0 | [md](results/v0.3.0/cryptoscan-1.5.0.md) |
-| qscan 1.0.0 ([EthanCratchley/qscan](https://github.com/EthanCratchley/qscan) @8b73799) | 82 | 37 | 16 | 0 | 54 (4) | 0 | [md](results/v0.3.0/qscan-1.0.0.md) |
-| cdxgen 13.6.0 (`cbom`) | 13 | 13 | 0 | 0 | 6 (0) | 0 | [md](results/v0.3.0/cdxgen-13.6.0.md) |
-| Semgrep 1.183.0 + semgrep-rules @16b9e6d | 0 | 0 | 0 | 0 | 33 (0) | 5 (+6 wrong class) | [md](results/v0.3.0/semgrep-1.183.0.md) |
-| qci-pqc 2.3.4.5 ([Quantum-Core-Institute-Inc/qci-pqc-scanner](https://github.com/Quantum-Core-Institute-Inc/qci-pqc-scanner) @3bb2298) | 162 | 149 | 16 | 4 | 77 (4) | 0 | [md](results/v0.3.0/qci-pqc-2.3.4.5.md) |
+| scanner | quantum: hit / 1443 | without registry rows: hit / 891 | decoys reported as a use / 180 | of them PQC-washing / 8 | parent only | weak: hit / 280 (false alarm / 31) | defect: hit / 162 | result |
+|---|---|---|---|---|---|---|---|---|
+| qrp-mcp 0.44.0 | 1137 | 649 | 34 | 8 | 57 | 247 (0) | 0 | [md](results/v0.4.0/qrp-mcp-0.44.0.md) |
+| cbom-tools 0.3.3 ([Lennonhaha/fibemate-tools](https://github.com/Lennonhaha/fibemate-tools), npm) | 807 | 345 | 4 | 4 | 0 | 130 (0) | 0 | [md](results/v0.4.0/cbom-tools-0.3.3.md) |
+| CSNP CryptoScan v1.5.0 | 266 | 207 | 50 | 3 | 139 | 123 (14) | 0 | [md](results/v0.4.0/cryptoscan-1.5.0.md) |
+| qci-pqc 2.3.4.5 ([Quantum-Core-Institute-Inc/qci-pqc-scanner](https://github.com/Quantum-Core-Institute-Inc/qci-pqc-scanner) @3bb2298) | 165 | 152 | 17 | 1 | 4 | 77 (4) | 0 | [md](results/v0.4.0/qci-pqc-2.3.4.5.md) |
+| qscan 1.0.0 ([EthanCratchley/qscan](https://github.com/EthanCratchley/qscan) @8b73799) | 82 | 37 | 16 | 0 | 0 | 54 (4) | 0 | [md](results/v0.4.0/qscan-1.0.0.md) |
+| cdxgen 13.6.0 (`cbom`), **0.3.0 result: on 1429 / 877 / 172** | 13 | 13 | 0 | — | 0 | 6 (0) | 0 | [md](results/v0.3.0/cdxgen-13.6.0.md) |
+| Semgrep 1.183.0 + semgrep-rules @16b9e6d, **0.3.0 result: on 1429 / 877 / 172** | 0 | 0 | 0 | — | 0 | 33 (0) | 5 (+6 wrong class) | [md](results/v0.3.0/semgrep-1.183.0.md) |
 
 Semgrep is the only tool that scores on the defect axis: 5 hits and 6 reports of the
 wrong CWE class on 162 wrong files, and 11 false alarms on the 162 fixed files planted beside
-them. Its 64 rule files look for misuse, not for which public-key algorithm is in use, so the
-0 on the quantum axis is expected. The other five report no misuse; they are inventory tools.
-The weak and defect axes did not change in 0.3.0 (all 64 new rows are quantum rows).
+them (0.3.0). Its 64 rule files look for misuse, not for which public-key algorithm is in use, so
+the 0 on the quantum axis is expected. The others report no misuse; they are inventory tools.
+The weak and defect axes did not change in 0.4.0 (all 22 new rows are quantum rows).
+
+**The new rows.** On the eight PQC-washing decoys, qrp-mcp reports ML-KEM or ML-DSA as a use on
+all eight, cbom-tools on four (SL-7250, SL-7253, SL-7254, SL-7257), CryptoScan on three and
+qci-pqc on one (SL-7253). On the 14 dependency rows, qrp-mcp recognises 7, qci-pqc 3, and the
+others none.
+
+**Registered names, beside the outcome** (`summary.registry_names`, 413 positive quantum rows whose
+name is in [schema/registries.yaml](#registered-names)): qrp-mcp reports every quantum component
+of the name on 376, cbom-tools on 359, qscan on 18, CryptoScan on 13, qci-pqc on 3. No scanner
+has a `wrong_family` outcome that is another component of the same name.
+
+**cbom-tools 0.3.3** (Apache-2.0; adapter contributed in PR #4) ran from the npm tarball, whose
+sha512 matches the registry's, with `node` inside a `node:22-alpine` container pinned by digest,
+with no network, mounting only the planted trees and the package; the result records the
+command as `node …/cbom-scan.cjs`. On the 1429 positive and 172 decoy rows that 0.3.x had, it
+recognises 807, with 0 wrong families and 0 false alarms; the defensive publication cited under
+[Registered names](#registered-names) reports the same three figures for this version (807,
+4 → 0, 16 → 0), measured by its author.
 
 Adapter caveats (unchanged since v0.1, details in each adapter): CryptoScan's `ECC` maps to
 `EC`, so its ECDSA and ECDH rows score `parent only`, and it reports no size; qscan reports
 no role; cdxgen ran one fixed command, no `-t`, and its evidence step is skipped on trees
-that list no package; Semgrep's family comes from `check_id` tokens. cdxgen also lists three of the new
+that list no package; Semgrep's family comes from `check_id` tokens. cdxgen also lists three
 PEM files (SL-3641, SL-3642, SL-3646) without a line: `file_only`, not a hit.
 
-qci-pqc (added in ShorList 0.3.1, measured on catalogue 0.3.0 like the rows above) is MIT-licensed;
-its adapter only runs it and parses its CycloneDX output. It names an EC key and ECDH "ECDSA":
-42 of its 53 wrong families are that (an expected EC reported as ECDSA 24, an expected ECDH 18),
-which the strict `parent_only` rule (see [Scoring](#running-the-generator)) counts as wrong. Its
-risk categories ("DH/ECDH", "Hybrid-Named", …) are left unmapped, as QCI's own benchmark adapter
-leaves them; its TLS cipher-suite names are left unmapped too, because ShorList has no suite
-family (QCI's benchmark adapter passes suites through). Of its 16 false alarms on decoys, 6 are ban lists, 5 log strings,
-4 removal lists and 1 a comment. 1123 of its 1210 quantum misses have no record from it at all in
-the planted tree.
+qci-pqc (added in ShorList 0.3.1) is MIT-licensed; its adapter only runs it and parses its
+CycloneDX output. It names an EC key and ECDH "ECDSA": 44 of its 55 wrong families are that (an
+expected EC reported as ECDSA 26, an expected ECDH 18), which the strict `parent_only` rule (see
+[Scoring](#running-the-generator)) counts as wrong. Its risk categories ("DH/ECDH",
+"Hybrid-Named", …) are left unmapped, as QCI's own benchmark adapter leaves them; its TLS
+cipher-suite names are left unmapped too, because ShorList has no suite family (QCI's benchmark
+adapter passes suites through). Of its 17 false alarms on decoys, 6 are ban lists, 5 log strings,
+4 removal lists, 1 a comment and 1 PQC-washing. 1132 of its 1219 quantum misses have no record
+from it at all in the planted tree.
 
 ### Tools not designed for source trees
 
 Run on the same planted trees for completeness. Each reads a file system or image, not source
 code, by its own README.
 
-| scanner | quantum: hit / 1429 | decoys / 172 | file only (no line; not a hit) | note |
+| scanner | quantum: hit / 1443 | decoys / 180 | file only (no line; not a hit) | note |
 |---|---|---|---|---|
-| CBOMkit-theia v1.1.2 ([md](results/v0.3.0/cbomkit-theia-1.1.2.md)) | 2 | 0 | 2 | the hits are two RSA private keys (SL-3596, and SL-3637 in PKCS #8), plus 2 wrong families (SL-3601, SL-3638: EC private keys reported as ECDSA); file only: the two certificates SL-3641 and SL-3642; does not scan source code (its README) |
-| CipherIQ cbom-generator 1.9.3, default ([md](results/v0.3.0/cipheriq-cbom-generator-1.9.3.md)) | 0 | 0 | 6 | reports 6 of the PEM key files (SL-3596–3599, SL-3637, SL-3640), without a line |
-| CipherIQ cbom-generator 1.9.3, `--discover-services` ([md](results/v0.3.0/cipheriq-cbom-generator-services-1.9.3.md)) | 0 | 0 | 6 | its plugins look for services at absolute system paths, not in the scanned directory |
+| CBOMkit-theia v1.1.2 ([md](results/v0.4.0/cbomkit-theia-1.1.2.md)) | 2 | 0 | 2 | the hits are two RSA private keys (SL-3596, and SL-3637 in PKCS #8), plus 2 wrong families (SL-3601, SL-3638: EC private keys reported as ECDSA); file only: the two certificates SL-3641 and SL-3642; does not scan source code (its README) |
+| CipherIQ cbom-generator 1.9.3, default ([md](results/v0.4.0/cipheriq-cbom-generator-1.9.3.md)) | 0 | 0 | 6 | reports 6 of the PEM key files (SL-3596–3599, SL-3637, SL-3640), without a line |
+| CipherIQ cbom-generator 1.9.3, `--discover-services` ([md](results/v0.4.0/cipheriq-cbom-generator-services-1.9.3.md)) | 0 | 0 | 6 | its plugins look for services at absolute system paths, not in the scanned directory |
 
 The PEM rows carry real throwaway keys (see [Test keys](#test-keys)); with placeholder bodies
 both tools reported 0 because they could not parse the key, not because they missed it.
@@ -465,22 +486,21 @@ exception: it ran from a clean clone of its repository at 3bb2298 (tag v2.3.4.5)
 virtual environment of its own (click 8.5.1, cryptography 50.0.2), as
 `qci-pqc scan TREE --reproducible --adapter internal --out DIR`, on the host and not in a
 container, so with no network isolation; the adapter reads `DIR/cbom.json`. It ran in 4 shards,
-merged with `shorlist merge`. A second run on 2026-11-15, from a fresh clone of the scanner and a
-clean ShorList checkout, gave the same fingerprint (`82b465530894ae22…`). The result records the
-command as `qci-pqc`, the name of a launcher for that clone. Semgrep and
-cdxgen were run on GitHub's runners in 12 shards
+merged with `shorlist merge`; the result records the command as `qci-pqc`, the name of a launcher
+for that clone. Semgrep and cdxgen were run on GitHub's runners in 12 shards
 ([`measure.yml`](.github/workflows/measure.yml)) and merged with `shorlist merge`; the merged
 result is the one an unsharded run gives. Where a scanner's output has no role, the scorer
 takes the family's intrinsic role from `families.yaml`, so `role_ok` is not evidence about
 that scanner; where it has no size, `size_ok` reads "no", meaning not reported. No row ended
-in `scanner_error` in any run, on 0.2.0 or on 0.3.0 (qci-pqc included). Not measured: IBM sonar-cryptography (needs a
+in `scanner_error` in any run, on 0.2.0, 0.3.0 or 0.4.0. Not measured: IBM sonar-cryptography (needs a
 SonarQube server) and CBOMkit (a service that clones a repository by URL).
 
 **Read qrp-mcp's row with its limits.** qrp-mcp is written by the author of ShorList (see
-[Conflict of interest](#conflict-of-interest)). 488 of its 1130 hits are registry rows, which
-it reads from the same registries the rows cite; without them it recognises 642 of 877. Its
-misses are published row by row in the result: 236 misses and 6 wrong families on the quantum
-axis, 26 false alarms on decoys, and 0 on the defect axis. No reviewer outside Elkan
+[Conflict of interest](#conflict-of-interest)). 488 of its 1137 hits are registry rows, which
+it reads from the same registries the rows cite; without them it recognises 649 of 891. Its
+misses are published row by row in the result: 242 misses and 7 wrong families on the quantum
+axis, 34 false alarms on decoys (8 of them the new PQC-washing decoys: it takes the name for the
+algorithm), and 0 on the defect axis. No reviewer outside Elkan
 Electronic has checked these numbers yet.
 
 Measurements of other scanners are welcome as pull requests to `results/`, produced by the
@@ -569,6 +589,39 @@ BOM passes. Reported as
 a fix is proposed in
 [#456](https://github.com/CycloneDX/cyclonedx-dotnet-library/pull/456), still open on 2026-12-01. The declaration adapter reads these fields from the document the tool was given,
 so the scores above do not depend on the loss.
+
+## What changed in 0.4.0
+
+- **22 rows** (2099 → 2121), all on the quantum axis:
+  - SL-7250 to SL-7257, a new decoy class, **PQC-washing**: names and docstrings that say ML-KEM
+    or ML-DSA on classical code, in Python, Java, Go and Node.js. Only a reported post-quantum
+    family is a false alarm on these; the classical call in the file is a use (see
+    [Scoring](#running-the-generator)). The class follows the PQC-washing cases of QCI's
+    CBOM-Benchmark.
+  - SL-7258 to SL-7271, a new `form_kind`, **`dependency`**: the manifest line that adds a library
+    implementing one family, in `requirements.txt`, `package.json` and `Cargo.toml`, each with the
+    package registry's description as the source.
+- **Registered names read by rule** ([Registered names](#registered-names)): four IANA registries
+  (TLS cipher suites, supported groups, signature schemes, JOSE algorithms) with dated copies and
+  a decomposition rule in [`schema/registries.yaml`](schema/registries.yaml); `validate` checks
+  each registry row against it, `python -m shorlist registries` prints the coverage, and results
+  report the name's other components beside the outcome (result format 0.4).
+- **Declaration axis**: a parameter mismatch between a quantum-safe and a classical group takes
+  its direction from the declaration (declared quantum-safe → `overstates_protection`, declared
+  classical → `understates`), as Daniel Stokes (QER) proposed; it cannot occur under the present
+  scope rules, and a test fails if that changes.
+- **Network axis**: SL-2064 is a TLS 1.2-only item, and the README says how many rows the axis
+  sees (51 of 136 mapped).
+- **Template checks** for `requirements.txt` and `Cargo.toml`.
+- **README and CONTRIBUTING**: review as practised (no row has an independent reviewer yet);
+  HSM contents, lockfiles and context-dependent call sites named as not covered.
+- **Results** in [`results/v0.4.0/`](results/v0.4.0/) for qrp-mcp, CryptoScan, qscan, qci-pqc,
+  CBOMkit-theia and CipherIQ (two modes), same versions as before; on the 2099 rows 0.3.0 had,
+  every outcome is unchanged. **cbom-tools 0.3.3** is measured for the first time (807 of 1443).
+  Semgrep and cdxgen were not re-run; the table gives their 0.3.0 figures, marked. The network and
+  declaration results were re-run; every outcome is unchanged, the fingerprints are new.
+- **Version** 0.4.0 for the catalogue and the generator; the generator version is part of every
+  fingerprint, so every result is new.
 
 ## What changed in 0.3.1
 

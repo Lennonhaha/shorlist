@@ -1,14 +1,14 @@
 {
  "result_format": "live-0.1",
  "axis": "network",
- "statement": "Of 14 positive rows planted as live servers from ShorList 0.3.0, testssl.sh 3.2.5 reports the expected wire item for 14; of 5 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.",
+ "statement": "Of 14 positive rows planted as live servers from ShorList 0.4.0, testssl.sh 3.2.5 reports the expected wire item for 14; of 5 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.",
  "catalogue": {
   "name": "ShorList",
-  "version": "0.3.0",
-  "sha256": "084dce514b73060b01cf9aa5be50ed72c7f0cfda55eb0f3988c8da732d6a0785"
+  "version": "0.4.0",
+  "sha256": "d047b6a86167b7403f0da29e020d63c2323dd4bb5dcb5ddb90d0ea2f2a101bdb"
  },
  "wire": {
-  "sha256": "01304235d689247fb6103d6f1e1c0ab2141be1db32071305729d262b7a8b7193",
+  "sha256": "7237c18fc8a91d32342000390554d58e083265cf059f554af5dc7feb0b62dea5",
   "rows": 136,
   "with_items": 81,
   "items": 164,
@@ -40,7 +40,7 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.3.0"
+  "version": "0.4.0"
  },
  "scanner": {
   "adapter": "testssl.sh",
@@ -224,7 +224,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 21.1
+   "scanner_seconds": 20.4
   },
   {
    "outcome": "hit",
@@ -245,7 +245,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 10.1
+   "scanner_seconds": 10.4
   },
   {
    "outcome": "ok",
@@ -267,7 +267,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 30.9
+   "scanner_seconds": 31.3
   },
   {
    "outcome": "hit",
@@ -288,7 +288,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 29.4
+   "scanner_seconds": 30.1
   },
   {
    "outcome": "hit",
@@ -309,7 +309,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 24.2
+   "scanner_seconds": 25.9
   },
   {
    "outcome": "not_scored",
@@ -341,7 +341,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 24.3
+   "scanner_seconds": 26.7
   },
   {
    "outcome": "hit",
@@ -383,7 +383,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 28.3
+   "scanner_seconds": 29.9
   },
   {
    "outcome": "hit",
@@ -404,7 +404,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 24.5
+   "scanner_seconds": 24.8
   },
   {
    "outcome": "hit",
@@ -425,7 +425,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 17.5
+   "scanner_seconds": 17.7
   },
   {
    "outcome": "ok",
@@ -446,7 +446,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 29.1
+   "scanner_seconds": 29.2
   },
   {
    "outcome": "not_runnable",
@@ -952,7 +952,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 8.6
+   "scanner_seconds": 9.7
   },
   {
    "outcome": "not_runnable",
@@ -1029,7 +1029,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 42.2
+   "scanner_seconds": 44.2
   },
   {
    "outcome": "ok",
@@ -1051,7 +1051,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 23.3
+   "scanner_seconds": 21.8
   },
   {
    "outcome": "ok",
@@ -1073,7 +1073,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 22.0
+   "scanner_seconds": 23.4
   },
   {
    "outcome": "ok",
@@ -1095,7 +1095,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 41.8
+   "scanner_seconds": 41.9
   },
   {
    "outcome": "not_scored",
@@ -1138,7 +1138,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 31.6
+   "scanner_seconds": 33.9
   },
   {
    "outcome": "hit",
@@ -1159,7 +1159,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 29.6
+   "scanner_seconds": 29.2
   },
   {
    "outcome": "hit",
@@ -1180,7 +1180,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 33.4
+   "scanner_seconds": 32.4
   },
   {
    "outcome": "hit",
@@ -1201,7 +1201,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 33.3
+   "scanner_seconds": 33.7
   },
   {
    "outcome": "not_scored",
@@ -1266,13 +1266,13 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 25.3
+   "scanner_seconds": 25.2
   }
  ],
- "fingerprint": "113859095fedd3c78a6d5d37bae1d2af768162e36febd2d00899b335cb30a131",
+ "fingerprint": "20a4773898bb44dde7577e596f2a1b2405a1ef3231436f70e571a2faf9f0ab2f",
  "fingerprint_rule": "sha256(canonical JSON {wire_sha256, catalogue_sha256, generator_version, scanner_version, images, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-11-10T12:25:55Z",
+  "at": "2026-12-01T14:01:19Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },
@@ -1283,7 +1283,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 21.1,
+    "seconds": 20.4,
     "observed": [
      [
       "cipher_suite",
@@ -1434,7 +1434,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 10.1,
+    "seconds": 10.4,
     "observed": [
      [
       "cipher_suite",
@@ -1453,7 +1453,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 30.9,
+    "seconds": 31.3,
     "observed": [
      [
       "cipher_suite",
@@ -1636,7 +1636,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 29.4,
+    "seconds": 30.1,
     "observed": [
      [
       "cipher_suite",
@@ -1875,7 +1875,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 24.2,
+    "seconds": 25.9,
     "observed": [
      [
       "cipher_suite",
@@ -2058,7 +2058,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 24.3,
+    "seconds": 26.7,
     "observed": [
      [
       "cipher_suite",
@@ -2424,7 +2424,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 28.3,
+    "seconds": 29.9,
     "observed": [
      [
       "cipher_suite",
@@ -2663,7 +2663,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 24.5,
+    "seconds": 24.8,
     "observed": [
      [
       "cipher_suite",
@@ -2790,7 +2790,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 17.5,
+    "seconds": 17.7,
     "observed": [
      [
       "cipher_suite",
@@ -2997,7 +2997,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 29.1,
+    "seconds": 29.2,
     "observed": [
      [
       "cipher_suite",
@@ -3296,7 +3296,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 8.6,
+    "seconds": 9.7,
     "observed": []
    }
   },
@@ -3336,7 +3336,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 42.2,
+    "seconds": 44.2,
     "observed": [
      [
       "cipher_suite",
@@ -3751,7 +3751,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 23.3,
+    "seconds": 21.8,
     "observed": [
      [
       "cipher_suite",
@@ -4010,7 +4010,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 22.0,
+    "seconds": 23.4,
     "observed": [
      [
       "cipher_suite",
@@ -4269,7 +4269,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 41.8,
+    "seconds": 41.9,
     "observed": [
      [
       "cipher_suite",
@@ -4684,7 +4684,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 31.6,
+    "seconds": 33.9,
     "observed": [
      [
       "cipher_suite",
@@ -4951,7 +4951,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 29.6,
+    "seconds": 29.2,
     "observed": [
      [
       "cipher_suite",
@@ -5218,7 +5218,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 33.4,
+    "seconds": 32.4,
     "observed": [
      [
       "cipher_suite",
@@ -5485,7 +5485,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 33.3,
+    "seconds": 33.7,
     "observed": [
      [
       "cipher_suite",
@@ -5752,7 +5752,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 25.3,
+    "seconds": 25.2,
     "observed": [
      [
       "cipher_suite",

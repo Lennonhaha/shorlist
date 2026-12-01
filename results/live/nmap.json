@@ -1,14 +1,14 @@
 {
  "result_format": "live-0.1",
  "axis": "network",
- "statement": "Of 37 positive rows planted as live servers from ShorList 0.3.0, nmap 7.98 reports the expected wire item for 32; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.",
+ "statement": "Of 37 positive rows planted as live servers from ShorList 0.4.0, nmap 7.98 reports the expected wire item for 32; of 12 removal/ban decoys it reports 0 as offered. Rows the reference client could not confirm on the wire are not scored.",
  "catalogue": {
   "name": "ShorList",
-  "version": "0.3.0",
-  "sha256": "084dce514b73060b01cf9aa5be50ed72c7f0cfda55eb0f3988c8da732d6a0785"
+  "version": "0.4.0",
+  "sha256": "d047b6a86167b7403f0da29e020d63c2323dd4bb5dcb5ddb90d0ea2f2a101bdb"
  },
  "wire": {
-  "sha256": "01304235d689247fb6103d6f1e1c0ab2141be1db32071305729d262b7a8b7193",
+  "sha256": "7237c18fc8a91d32342000390554d58e083265cf059f554af5dc7feb0b62dea5",
   "rows": 136,
   "with_items": 81,
   "items": 164,
@@ -40,7 +40,7 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.3.0"
+  "version": "0.4.0"
  },
  "scanner": {
   "adapter": "nmap",
@@ -318,7 +318,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.3
+   "scanner_seconds": 1.7
   },
   {
    "outcome": "miss",
@@ -406,7 +406,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "ok",
@@ -427,7 +427,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.1
+   "scanner_seconds": 1.2
   },
   {
    "outcome": "hit",
@@ -448,7 +448,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.3
+   "scanner_seconds": 1.4
   },
   {
    "outcome": "miss",
@@ -546,7 +546,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -567,7 +567,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.4
+   "scanner_seconds": 1.2
   },
   {
    "outcome": "not_runnable",
@@ -621,7 +621,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "not_scored",
@@ -653,7 +653,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 2.8
+   "scanner_seconds": 3.0
   },
   {
    "outcome": "miss",
@@ -677,7 +677,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 2.6
+   "scanner_seconds": 2.5
   },
   {
    "outcome": "hit",
@@ -722,7 +722,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 2.8
+   "scanner_seconds": 2.7
   },
   {
    "outcome": "miss",
@@ -767,7 +767,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 3.0
+   "scanner_seconds": 2.8
   },
   {
    "outcome": "not_runnable",
@@ -1273,7 +1273,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.3
+   "scanner_seconds": 1.6
   },
   {
    "outcome": "not_runnable",
@@ -1490,7 +1490,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -1511,7 +1511,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -1532,7 +1532,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.3
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -1616,7 +1616,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -1637,7 +1637,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.1
+   "scanner_seconds": 1.2
   },
   {
    "outcome": "hit",
@@ -1679,7 +1679,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.3
   },
   {
    "outcome": "ok",
@@ -1742,7 +1742,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.4
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "ok",
@@ -1763,7 +1763,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "not_scored",
@@ -1848,7 +1848,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.4
+   "scanner_seconds": 1.3
   },
   {
    "outcome": "hit",
@@ -1934,7 +1934,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.3
+   "scanner_seconds": 1.5
   },
   {
    "outcome": "hit",
@@ -1955,7 +1955,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.2
+   "scanner_seconds": 1.1
   },
   {
    "outcome": "hit",
@@ -1976,7 +1976,7 @@
     }
    ],
    "scanner_exit": 0,
-   "scanner_seconds": 1.1
+   "scanner_seconds": 1.2
   },
   {
    "outcome": "hit",
@@ -2042,10 +2042,10 @@
    "scanner_seconds": 1.2
   }
  ],
- "fingerprint": "7ff4c2edf36fda4dd8b015e01ff3aa1f5a70fb3f25ef7d4b8d571ea06d9f27df",
+ "fingerprint": "f8e5ccb1d70564cf14e34fe6db7ee5288ec88e41abb03721a1bfdbecc249fcf6",
  "fingerprint_rule": "sha256(canonical JSON {wire_sha256, catalogue_sha256, generator_version, scanner_version, images, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-11-10T12:32:12Z",
+  "at": "2026-12-01T14:07:27Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },
@@ -2191,7 +2191,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.3,
+    "seconds": 1.7,
     "observed": [
      [
       "cipher",
@@ -2747,7 +2747,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -2926,7 +2926,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.1,
+    "seconds": 1.2,
     "observed": [
      [
       "cipher",
@@ -3057,7 +3057,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 1.3,
+    "seconds": 1.4,
     "observed": [
      [
       "cipher_suite",
@@ -3582,7 +3582,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -3730,7 +3730,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.4,
+    "seconds": 1.2,
     "observed": [
      [
       "cipher",
@@ -3890,7 +3890,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -4017,7 +4017,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 2.8,
+    "seconds": 3.0,
     "observed": [
      [
       "cipher_suite",
@@ -4084,7 +4084,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 2.6,
+    "seconds": 2.5,
     "observed": [
      [
       "cipher_suite",
@@ -4242,7 +4242,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 2.8,
+    "seconds": 2.7,
     "observed": [
      [
       "cipher_suite",
@@ -4384,7 +4384,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 3.0,
+    "seconds": 2.8,
     "observed": [
      [
       "cipher_suite",
@@ -4527,7 +4527,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 1.3,
+    "seconds": 1.6,
     "observed": []
    }
   },
@@ -5494,7 +5494,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -5632,7 +5632,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -5770,7 +5770,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.3,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -6322,7 +6322,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -6462,7 +6462,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.1,
+    "seconds": 1.2,
     "observed": [
      [
       "cipher",
@@ -6758,7 +6758,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.3,
     "observed": [
      [
       "cipher",
@@ -7094,7 +7094,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.4,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -7269,7 +7269,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -7630,7 +7630,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 1.4,
+    "seconds": 1.3,
     "observed": [
      [
       "cipher_suite",
@@ -7860,7 +7860,7 @@
    "reference_extra": {},
    "scanner": {
     "exit": 0,
-    "seconds": 1.3,
+    "seconds": 1.5,
     "observed": [
      [
       "cipher_suite",
@@ -7972,7 +7972,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.2,
+    "seconds": 1.1,
     "observed": [
      [
       "cipher",
@@ -8120,7 +8120,7 @@
    },
    "scanner": {
     "exit": 0,
-    "seconds": 1.1,
+    "seconds": 1.2,
     "observed": [
      [
       "cipher",

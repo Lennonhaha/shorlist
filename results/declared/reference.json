@@ -1,7 +1,7 @@
 {
  "result_format": "declared-0.1",
  "axis": "declared",
- "statement": "Of 33 non-consistent pairs on the ShorList declaration axis, shorlist reference comparator 0.3.0 (reference comparator: positive control, not a scanner) reproduces 33 verdicts (0 partial); of 25 consistent pairs (20 of them decoys), it raises 0 false alarms. 2 SSH rows are not scored (no_spec_structure, CycloneDX #1162).",
+ "statement": "Of 33 non-consistent pairs on the ShorList declaration axis, shorlist reference comparator 0.4.0 (reference comparator: positive control, not a scanner) reproduces 33 verdicts (0 partial); of 25 consistent pairs (20 of them decoys), it raises 0 false alarms. 2 SSH rows are not scored (no_spec_structure, CycloneDX #1162).",
  "rows": {
   "n": 60,
   "sha256": "fd4daaf3918662fa15ea80f565d743e18e40b51bcc49c29b5d43b769ea31f2d4",
@@ -32,10 +32,12 @@
   "listeners": 12
  },
  "data_sha256": {
-  "SOURCES.yaml": "b3eb9b5fa567842fc767fd173f382e06988d35b11c109d343f4d70302d19d5e5",
+  "SOURCES.yaml": "b5c13ba9216ac158b063d5b3adcd5a770e4256e35e8556343867afe6463a3fea",
   "cryptography-defs.json": "14c1867f3a20d731b039f8583b2e0bd4b8b4439d3c42171a32c6134f3879e5a7",
   "iana/tls-parameters-4.csv": "949ed87e901bb77314a96ad5a7b78c0b4b38ec56d16425efa2057a2efbd1570f",
   "iana/tls-parameters-8.csv": "d35959b23d588f8b4daa038788f168227cc1e909500a8a4d8412b0f6aeffbc17",
+  "iana/tls-signaturescheme.csv": "df70d06b074d8ef96d978ac83f5b3e232d04b59bb88a986dbc73a2242513dbf9",
+  "iana/web-signature-encryption-algorithms.csv": "db4dc2cc41c50c2e16209dfc463f1ebf3fef6b17b57e634bdd429b40913c5690",
   "openssl-3.5.9-ciphers-V-stdname.txt": "65fb18a312d70008dabdaa04f22adbe76450d63d11848e8355c901dc04254e89",
   "schema/bom-1.7.schema.json": "73308edec3ab2d38bfffd993e96a042b594314143b6971a6e9ed98bbb6bd76ce",
   "schema/cryptography-defs.schema.json": "013919cfb1c6209f919cd7253a4e3f740cb44023697bb4657a5f0584d6f47137",
@@ -44,11 +46,11 @@
  },
  "generator": {
   "name": "shorlist",
-  "version": "0.3.0"
+  "version": "0.4.0"
  },
  "tool": {
   "name": "reference",
-  "version": "shorlist reference comparator 0.3.0",
+  "version": "shorlist reference comparator 0.4.0",
   "image": "-",
   "image_id": "-",
   "command": "in process: shorlist.declared.reference.compare (reference comparator (positive control; not a scanner))"
@@ -1575,10 +1577,10 @@
    "listener": "-"
   }
  ],
- "fingerprint": "30011e369f3a6ea0a9872fbe851e61b4e42e5373f0741a89a0517e531ff38179",
+ "fingerprint": "2da586d3dc972791f85a2b2668354355462ce06e30bd1c7637af744106a3c053",
  "fingerprint_rule": "sha256(canonical JSON {rows_sha256, generator_version, tool_version, rows:[[id,outcome,reason]...]})",
  "run": {
-  "at": "2026-11-10T12:37:36Z",
+  "at": "2026-12-01T13:46:05Z",
   "python": "3.12.3",
   "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
  },
