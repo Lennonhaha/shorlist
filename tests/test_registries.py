@@ -168,7 +168,11 @@ def test_the_catalogue_picks_one_component_by_a_fixed_rule():
     # quantum axis: a suite's key exchange, a hybrid group's post-quantum half; weak axis: a weak primitive
     for row in ROWS:
         rc = R.row_components(row)
-        if not rc or row_axis(row, FAMS) != "quantum":
+        if not rc or row_axis(row, FAMS) == "defect":
+            continue
+        if row_axis(row, FAMS) == "weak":
+            fam = row["expected"]["family"]
+            assert FAMS[fam]["group"] == "classically_weak" and fam in rc["families"], row["id"]
             continue
         quantum = [c["family"] for c in rc["components"] if FAMS[c["family"]]["axis"] == "quantum"]
         if rc["registry"] == "tls-supported-groups" and len(quantum) == 2:
