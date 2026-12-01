@@ -1,0 +1,31 @@
+id: "SL-7270"
+title: "Cargo.toml: dependency on ml-dsa (ML-DSA)"
+family: "ML-DSA"
+parameter_set: "n.a."
+role: "signature"
+form_kind: "dependency"
+language_or_product: "Rust / Cargo.toml"
+negative: false
+literal: "ml-dsa = \"0.1.2\""
+context_filename: "Cargo.toml"
+context_template: |
+  [package]
+  name = "app"
+  version = "0.1.0"
+  edition = "2021"
+
+  [dependencies]
+  ml-dsa = "0.1.2"
+expected:
+  family: "ML-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://crates.io/api/v1/crates/ml-dsa"
+    section: "crates.io API: crate.description, version 0.1.2"
+    read_at: "2026-12-01"
+    quote: "Pure Rust implementation of ML-DSA (formerly known as CRYSTALS-Dilithium) as"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds ml-dsa, a library that implements ML-DSA itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

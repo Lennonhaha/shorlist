@@ -1,0 +1,32 @@
+id: "SL-7264"
+title: "npm package.json: dependency on @noble/secp256k1 (EC)"
+family: "EC"
+parameter_set: "secp256k1"
+role: "both"
+form_kind: "dependency"
+language_or_product: "JavaScript / npm package.json"
+negative: false
+literal: "\"@noble/secp256k1\": \"3.2.0\""
+context_filename: "package.json"
+context_template: |
+  {
+    "name": "app",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+      "@noble/secp256k1": "3.2.0"
+    }
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://registry.npmjs.org/@noble/secp256k1/latest"
+    section: "npm registry: description of the latest version, version 3.2.0"
+    read_at: "2026-12-01"
+    quote: "Fastest 5KB JS implementation of secp256k1 ECDH & ECDSA signatures compliant with RFC6979"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds @noble/secp256k1, a library that implements EC itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

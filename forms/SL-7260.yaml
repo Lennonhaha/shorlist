@@ -1,0 +1,25 @@
+id: "SL-7260"
+title: "pip requirements.txt: dependency on coincurve (EC)"
+family: "EC"
+parameter_set: "secp256k1"
+role: "both"
+form_kind: "dependency"
+language_or_product: "Python / pip requirements.txt"
+negative: false
+literal: "coincurve==21.0.0"
+context_filename: "requirements.txt"
+context_template: |
+  coincurve==21.0.0
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://pypi.org/pypi/coincurve/json"
+    section: "PyPI JSON API: info.summary, version 21.0.0"
+    read_at: "2026-12-01"
+    quote: "Safest and fastest Python library for secp256k1 elliptic curve operations"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds coincurve, a library that implements EC itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

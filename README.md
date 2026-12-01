@@ -96,6 +96,7 @@ A **form** is one way an algorithm appears in text:
 | `curve_name` | `CURVE = "P-384"` |
 | `cli` | `openssl genpkey -algorithm RSASSA-PSS -out key.pem` |
 | `file_format` | the PEM label `-----BEGIN RSA PRIVATE KEY-----` |
+| `dependency` | `rsa==4.9.1` in `requirements.txt`: a manifest line that adds a library implementing one family |
 
 Half of the value is in the **decoys** (`negative: true`): text that names an algorithm
 but is not a use of it — a ban list, a comment, a log string, a switch set to off, an
@@ -148,7 +149,11 @@ Traefik, OpenVPN; Terraform, AWS CloudFormation, AWS/Azure/Google Cloud KMS, Has
 Vault, cert-manager, PKCS#11; PostgreSQL; OpenSSL CMS, GnuPG and age; jarsigner and cosign;
 Envoy, Istio, Linkerd and smallstep `step`; SPIRE; OAuth/OpenID Connect `private_key_jwt`; OPC
 UA security policies; Cisco IOS XE, MikroTik RouterOS and F5 BIG-IP; IANA TLS, SSH, IKEv2, JOSE
-and COSE identifiers; OIDs, curve names, PEM and JWK. Wave 6 took forms and misuse classes from the scientific literature
+and COSE identifiers; OIDs, curve names, PEM and JWK; dependency lines in `requirements.txt`,
+`package.json` and `Cargo.toml` for libraries that implement a single family (python-rsa, ecdsa,
+coincurve, node-rsa, elliptic, noble ed25519 and secp256k1, the RustCrypto `rsa`, `p256`, `ml-kem`,
+`ml-dsa` and `slh-dsa` crates, ed25519-dalek and x25519-dalek; a general library such as
+`cryptography`, Bouncy Castle or liboqs pins no family and is not a row). Wave 6 took forms and misuse classes from the scientific literature
 (MASC, CryptoAPI-Bench, CryptoGuard, Egele et al., LICMA, a Go misuse study, PQC-migration
 studies), each with the paper and a primary definition as sources; `defect.taxonomy` names
 the same class in those benchmarks.

@@ -1,0 +1,31 @@
+id: "SL-7271"
+title: "Cargo.toml: dependency on slh-dsa (SLH-DSA)"
+family: "SLH-DSA"
+parameter_set: "n.a."
+role: "signature"
+form_kind: "dependency"
+language_or_product: "Rust / Cargo.toml"
+negative: false
+literal: "slh-dsa = \"0.1.0\""
+context_filename: "Cargo.toml"
+context_template: |
+  [package]
+  name = "app"
+  version = "0.1.0"
+  edition = "2021"
+
+  [dependencies]
+  slh-dsa = "0.1.0"
+expected:
+  family: "SLH-DSA"
+  role: "signature"
+  size: "undetermined"
+source:
+  - url: "https://crates.io/api/v1/crates/slh-dsa"
+    section: "crates.io API: crate.description, version 0.1.0"
+    read_at: "2026-12-01"
+    quote: "Pure Rust implementation of SLH-DSA (aka SPHINCS+) as described in the"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds slh-dsa, a library that implements SLH-DSA itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

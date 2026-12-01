@@ -180,6 +180,10 @@ def test_catalogue_hash_is_stable_and_content_sensitive(tmp_path):
     ("server.conf", "server {\n    ca_key_type = \"ec-p384\"\n", False),
     ("App.Config.xml", "<a><b>x</b></a>\n", True),
     ("App.Config.xml", "<a><b>x</a>\n", False),
+    ("requirements.txt", "# pinned\nrsa==4.9.1\necdsa[gmpy2] >= 0.19, < 1\n", True),
+    ("requirements.txt", "rsa = 4.9.1\n", False),
+    ("Cargo.toml", "[dependencies]\nrsa = \"0.10.0\"\n", True),
+    ("Cargo.toml", "[dependencies\nrsa = \"0.10.0\"\n", sys.version_info < (3, 11)),
 ])
 def test_parsecheck_rejects_broken_templates(name, text, ok):
     assert (check(name, text)[0] != FAIL) is ok

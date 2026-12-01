@@ -1,0 +1,31 @@
+id: "SL-7267"
+title: "Cargo.toml: dependency on x25519-dalek (X25519)"
+family: "X25519"
+parameter_set: "X25519"
+role: "key_establishment"
+form_kind: "dependency"
+language_or_product: "Rust / Cargo.toml"
+negative: false
+literal: "x25519-dalek = \"3.0.0\""
+context_filename: "Cargo.toml"
+context_template: |
+  [package]
+  name = "app"
+  version = "0.1.0"
+  edition = "2021"
+
+  [dependencies]
+  x25519-dalek = "3.0.0"
+expected:
+  family: "X25519"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://crates.io/api/v1/crates/x25519-dalek"
+    section: "crates.io API: crate.description, version 3.0.0"
+    read_at: "2026-12-01"
+    quote: "X25519 elliptic curve Diffie-Hellman key exchange in pure-Rust, using curve25519-dalek."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds x25519-dalek, a library that implements X25519 itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

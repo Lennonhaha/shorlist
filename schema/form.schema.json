@@ -36,7 +36,7 @@
     "form_kind": {
       "enum": [
         "api_call", "api_string", "config_key", "config_value", "registry_id",
-        "oid", "curve_name", "cli", "file_format"
+        "oid", "curve_name", "cli", "file_format", "dependency"
       ]
     },
     "language_or_product": {

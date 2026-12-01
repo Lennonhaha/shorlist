@@ -32,6 +32,8 @@
 | authorized_keys      | each line: [options] keytype base64 [comment]             |
 | known_hosts          | each line: [@marker] hosts keytype base64 [comment]       |
 | *.cnf (OpenSSL)      | each line: '[ section ]' or 'key = value'                 |
+| requirements.txt     | each line: a comment or 'name[extras] [op version]' (PEP 508, no markers) |
+| Cargo.toml           | tomllib (Python 3.11+; skipped on 3.10)                   |
 
 Java and Go are checked for syntax only: an import of a package the local toolchain does
 not ship (e.g. crypto/mlkem before Go 1.24) does not fail gofmt; javac does resolve imports,
@@ -301,6 +303,29 @@ def _cnf(text: str) -> tuple[str, str]:
     return OK, ""
 
 
+_REQUIREMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*(\[[A-Za-z0-9._,-]+\])?\s*((==|>=|<=|~=|!=|>|<)\s*[A-Za-z0-9.*+!-]+\s*,?\s*)*")
+
+
+def _requirements(text: str) -> tuple[str, str]:
+    for n, line in enumerate(text.splitlines(), start=1):
+        line = line.split(" #")[0].strip()
+        if line and not line.startswith("#") and not _REQUIREMENT.fullmatch(line):
+            return FAIL, f"line {n}: not 'name[extras] [op version]'"
+    return OK, ""
+
+
+def _toml(text: str) -> tuple[str, str]:
+    try:
+        import tomllib
+    except ImportError:  # Python 3.10
+        return SKIP, "tomllib needs Python 3.11"
+    try:
+        tomllib.loads(text)
+    except tomllib.TOMLDecodeError as e:
+        return FAIL, str(e)
+    return OK, ""
+
+
 def check(filename: str, text: str) -> tuple[str, str]:
     """Return (status, detail); status is ok, skipped or fail."""
     if filename.endswith(".py"):
@@ -378,4 +403,8 @@ def check(filename: str, text: str) -> tuple[str, str]:
         return _keylines(text, _KNOWNHOST, "'[@marker] hosts keytype base64 [comment]'")
     if filename.endswith(".cnf"):
         return _cnf(text)
+    if filename == "requirements.txt":
+        return _requirements(text)
+    if filename.endswith(".toml"):
+        return _toml(text)
     return FAIL, f"no syntax check for {filename!r}; add one to parsecheck.py"

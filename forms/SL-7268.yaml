@@ -1,0 +1,31 @@
+id: "SL-7268"
+title: "Cargo.toml: dependency on p256 (EC)"
+family: "EC"
+parameter_set: "P-256"
+role: "both"
+form_kind: "dependency"
+language_or_product: "Rust / Cargo.toml"
+negative: false
+literal: "p256 = \"0.14.0\""
+context_filename: "Cargo.toml"
+context_template: |
+  [package]
+  name = "app"
+  version = "0.1.0"
+  edition = "2021"
+
+  [dependencies]
+  p256 = "0.14.0"
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: 256
+source:
+  - url: "https://crates.io/api/v1/crates/p256"
+    section: "crates.io API: crate.description, version 0.14.0"
+    read_at: "2026-12-01"
+    quote: "Pure Rust implementation of the NIST P-256 (a.k.a. secp256r1, prime256v1)"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds p256, a library that implements EC itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

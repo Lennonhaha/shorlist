@@ -1,0 +1,32 @@
+id: "SL-7262"
+title: "npm package.json: dependency on elliptic (EC)"
+family: "EC"
+parameter_set: "n.a."
+role: "both"
+form_kind: "dependency"
+language_or_product: "JavaScript / npm package.json"
+negative: false
+literal: "\"elliptic\": \"6.6.1\""
+context_filename: "package.json"
+context_template: |
+  {
+    "name": "app",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+      "elliptic": "6.6.1"
+    }
+  }
+expected:
+  family: "EC"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://registry.npmjs.org/elliptic/latest"
+    section: "npm registry: description of the latest version, version 6.6.1"
+    read_at: "2026-12-01"
+    quote: "EC cryptography"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds elliptic, a library that implements EC itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."

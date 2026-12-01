@@ -1,0 +1,32 @@
+id: "SL-7261"
+title: "npm package.json: dependency on node-rsa (RSA)"
+family: "RSA"
+parameter_set: "n.a."
+role: "both"
+form_kind: "dependency"
+language_or_product: "JavaScript / npm package.json"
+negative: false
+literal: "\"node-rsa\": \"2.1.0\""
+context_filename: "package.json"
+context_template: |
+  {
+    "name": "app",
+    "version": "1.0.0",
+    "private": true,
+    "dependencies": {
+      "node-rsa": "2.1.0"
+    }
+  }
+expected:
+  family: "RSA"
+  role: "undetermined"
+  size: "undetermined"
+source:
+  - url: "https://registry.npmjs.org/node-rsa/latest"
+    section: "npm registry: description of the latest version, version 2.1.0"
+    read_at: "2026-12-01"
+    quote: "RSA library for Node.js and browsers"
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "A manifest line that adds node-rsa, a library that implements RSA itself (its registry description says so). The line is the declaration in the manifest; no code calls the library. Only single-family libraries are rows: a general library (cryptography, OpenSSL bindings, Bouncy Castle, liboqs) does not pin a family."
