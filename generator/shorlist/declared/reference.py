@@ -154,16 +154,21 @@ def compare(decl: dict, obs: dict, category: str) -> dict:
 
 # Second label per pair (Daniel Stokes, QER, 2026-11-07): what the verdict means for exposure.
 EXPOSURE_LABELS = ("hides_exposure", "overstates_protection", "understates", "immaterial")
-# NOT SETTLED: a parameter_mismatch between a quantum-safe (hybrid or ML-KEM) and a classical group. We lean
-# to overstates_protection; change it here and only here. Under the present scope rules it does not occur:
-# parameter_mismatch needs one family on both sides, and a hybrid has no family.
-MISMATCH_QUANTUM_CLASSICAL = "overstates_protection"
+# A parameter_mismatch between a quantum-safe (hybrid or ML-KEM) and a classical group takes its direction from
+# the declaration: declared quantum-safe, observed classical -> overstates_protection; declared classical,
+# observed quantum-safe -> understates (the declaration says less than the listener gives). Under the present
+# scope rules it does not occur: parameter_mismatch needs one family on both sides, and a hybrid has no family
+# (tests/test_declared.py fails if one gets a family, so that the rule is looked at again then).
+MISMATCH_DECLARED_QUANTUM = "overstates_protection"
+MISMATCH_DECLARED_CLASSICAL = "understates"
 
 
 def exposure(cmp: dict) -> dict:
     """The exposure label of one comparison (compare()'s result), from its verdict and the quantum class of
     the focus item. Groups: undeclared classical -> hides_exposure; undeclared hybrid or ML-KEM ->
-    understates; declared hybrid or ML-KEM the listener refuses -> overstates_protection. Cipher suites: an
+    understates; declared hybrid or ML-KEM the listener refuses -> overstates_protection; a parameter_mismatch
+    between a quantum-safe and a classical group -> overstates_protection when the declared one is quantum-safe,
+    understates when it is classical. Cipher suites: an
     undeclared suite whose key exchange is classical (TLS 1.2 RSA, ECDHE, DHE, ...) -> hides_exposure, with
     its key exchange and whether it has forward secrecy; a TLS 1.3 suite carries no key exchange, so its
     exposure is judged on the group pair. Everything else -> immaterial; an undecidable comparison has no label."""
@@ -178,8 +183,11 @@ def exposure(cmp: dict) -> dict:
             return {"label": "hides_exposure", "key_exchange": kx, "forward_secrecy": kx not in registry.NO_FORWARD_SECRECY_KX}
         return {"label": "immaterial"}
     if v == "parameter_mismatch":
-        classes = {registry.group_class(focus["declared"]), registry.group_class(focus["observed"])}
-        return {"label": MISMATCH_QUANTUM_CLASSICAL if "classical" in classes and len(classes) > 1 else "immaterial"}
+        declared_classical = registry.group_class(focus["declared"]) == "classical"
+        observed_classical = registry.group_class(focus["observed"]) == "classical"
+        if declared_classical == observed_classical:
+            return {"label": "immaterial"}
+        return {"label": MISMATCH_DECLARED_CLASSICAL if declared_classical else MISMATCH_DECLARED_QUANTUM}
     quantum = registry.group_class(focus) != "classical"
     if v == "undeclared":
         return {"label": "understates" if quantum else "hides_exposure"}

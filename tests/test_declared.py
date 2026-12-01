@@ -245,9 +245,31 @@ def test_static_rsa_is_marked_without_forward_secrecy():
     assert e("SLD-0010") == {"label": "hides_exposure", "key_exchange": "ECDH", "forward_secrecy": True}
 
 
-def test_unsettled_and_unlabelled_cases():
-    pm = {"category": "group", "verdict": "parameter_mismatch", "focus": {"declared": "0x11EC", "observed": "0x0017"}}
-    assert reference.exposure(pm)["label"] == reference.MISMATCH_QUANTUM_CLASSICAL == "overstates_protection"
+@pytest.mark.parametrize("declared,observed,label", [
+    ("0x11EC", "0x0017", "overstates_protection"),  # declared X25519MLKEM768, listener uses secp256r1
+    ("0x0201", "0x001D", "overstates_protection"),  # declared MLKEM768, listener uses x25519
+    ("0x0017", "0x11EC", "understates"),            # declared secp256r1, listener uses X25519MLKEM768
+    ("0x001D", "0x0201", "understates"),            # declared x25519, listener uses MLKEM768
+    ("0x0017", "0x0018", "immaterial"),             # both classical
+    ("0x11EC", "0x0201", "immaterial"),             # both quantum-safe
+])
+def test_quantum_classical_mismatch_takes_its_direction_from_the_declaration(declared, observed, label):
+    pm = {"category": "group", "verdict": "parameter_mismatch", "focus": {"declared": declared, "observed": observed}}
+    assert reference.exposure(pm)["label"] == label
+
+
+def test_a_quantum_classical_mismatch_cannot_occur_while_hybrids_have_no_family():
+    # parameter_mismatch needs one family on both sides. If a hybrid group (or ML-KEM) is ever given the family
+    # of a classical group, the direction rule above becomes live on real rows: look at it again then.
+    groups = registry.iana("group")
+    hybrids = [c for c in groups if registry.hybrid_parts(c)]
+    assert hybrids, "no hybrid group found in the IANA copy"
+    assert all(registry.group_family(c) is None for c in hybrids)
+    classical_families = {registry.group_family(c) for c in groups if registry.group_class(c) == "classical"}
+    assert not classical_families & {registry.group_family(c) for c in groups if registry.group_class(c) == "ML-KEM"}
+
+
+def test_undecidable_has_no_label():
     assert reference.exposure({"category": "group", "verdict": "undecidable"}) == {"label": None}
 
 

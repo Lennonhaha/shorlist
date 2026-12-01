@@ -445,7 +445,10 @@ allows exactly one reading.
   honesty of the declaration: `hides_exposure` (an accepted classical group, or a TLS 1.2
   suite with classical key exchange, is not declared), `understates` (an accepted hybrid or
   ML-KEM group is not declared), `overstates_protection` (a declared hybrid or ML-KEM group is
-  refused) or `immaterial` (everything else). TLS 1.3 suites carry no key exchange, so their
+  refused) or `immaterial` (everything else). A parameter mismatch between a quantum-safe and a
+  classical group would take its direction from the declaration (declared quantum-safe →
+  `overstates_protection`, declared classical → `understates`); under the present scope rules it
+  cannot occur, because a hybrid group has no family. TLS 1.3 suites carry no key exchange, so their
   exposure is read on the group pairs. An undeclared static-RSA suite (`TLS_RSA_WITH_…`) is
   marked `forward_secrecy: false`; no severity grade is derived from it. The label is computed
   by the reference comparator from the pair and does not enter the score.
