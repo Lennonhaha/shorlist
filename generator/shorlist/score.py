@@ -17,6 +17,8 @@ planted file that have is_use = True:
 Decoy row (negative: true), looking at every record in the planted tree:
     false_alarm   any in-scope family reported as a use, anywhere in the tree
     ok            nothing in scope reported as a use (reporting it as not-a-use is fine)
+  A pqc_washing decoy (names that say ML-KEM or ML-DSA, code that is classical) counts only post-quantum
+  families: the classical algorithm in its code is a use, and reporting it is correct.
 
 A positive row whose literal is a name of a registry in schema/registries.yaml also carries name_components:
 the name, the in-scope families it decomposes into (a TLS suite names its key exchange, authentication,
@@ -72,7 +74,10 @@ def score_row(row: dict, records: list[Record], families: dict) -> dict:
     in_scope = [r for r in records if r.family in families and families[r.family]["axis"] in SCOPE[axis]]
 
     if row["negative"]:
-        alarms = sorted({r.family for r in in_scope if r.is_use})
+        alarming = in_scope
+        if row.get("decoy_class") == "pqc_washing":
+            alarming = [r for r in in_scope if families[r.family]["group"] == "post_quantum"]
+        alarms = sorted({r.family for r in alarming if r.is_use})
         return {
             "id": row["id"], "axis": axis, "negative": True,
             "outcome": "false_alarm" if alarms else "ok",

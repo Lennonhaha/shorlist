@@ -21,7 +21,7 @@ AXIS_OF_GROUP = {"quantum_vulnerable": "quantum", "post_quantum": "quantum",
 
 
 def load_families(root: Path = ROOT) -> dict[str, dict]:
-    """Family name -> {cyclonedx: [...], parent: str|None, role: str|None, axis: str}."""
+    """Family name -> {cyclonedx: [...], parent: str|None, role: str|None, axis: str, group: str}."""
     data = yaml.safe_load((root / "schema" / "families.yaml").read_text(encoding="utf-8"))
     out: dict[str, dict] = {}
     for gname, group in data.items():
@@ -29,7 +29,7 @@ def load_families(root: Path = ROOT) -> dict[str, dict]:
             raise ValueError(f"families.yaml group {gname!r} has no axis")
         for name, spec in group.items():
             out[name] = {"cyclonedx": spec.get("cyclonedx", []), "parent": spec.get("parent"),
-                         "role": spec.get("role"), "axis": AXIS_OF_GROUP[gname]}
+                         "role": spec.get("role"), "axis": AXIS_OF_GROUP[gname], "group": gname}
     return out
 
 

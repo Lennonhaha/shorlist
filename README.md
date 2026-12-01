@@ -99,7 +99,9 @@ A **form** is one way an algorithm appears in text:
 
 Half of the value is in the **decoys** (`negative: true`): text that names an algorithm
 but is not a use of it — a ban list, a comment, a log string, a switch set to off, an
-OpenSSH `-` removal list. Decoys measure false alarms, not only misses.
+OpenSSH `-` removal list, or (since 0.4) *PQC-washing*: class names, variables and docstrings that
+say ML-KEM or ML-DSA on code that is X25519, ECDH or ECDSA (SL-7250 to SL-7257, in Python, Java, Go
+and Node.js). Decoys measure false alarms, not only misses.
 
 A result reads, verbatim:
 
@@ -266,7 +268,8 @@ expected ECDSA/ECDH), `wrong_family`, or `miss`. `parent_only` is strict: it acc
 expected family's parent and nothing else, so an expected EC key reported as ECDSA, or an
 expected ECDH reported as ECDSA, is a `wrong_family`, not a near hit. For a decoy, any in-scope family reported as
 a use anywhere in the planted tree is a `false_alarm`; reporting it as *not* a use (comment,
-ban) is correct. The axis belongs to the row, not to its family: a row with a `weakness`
+ban) is correct. A PQC-washing decoy counts only a post-quantum family as a false alarm: its
+code is a classical use, and reporting that is correct. The axis belongs to the row, not to its family: a row with a `weakness`
 block is scored on the weak axis even when its family is a quantum one (RSA-1024, DH-1024,
 P-192 …; 38 such rows in 0.3.0, 36 positive and 2 decoys), and a `row_kind: defect` row on the
 defect axis ([`row_axis`](generator/shorlist/catalogue.py)). "In scope" follows the axis: a quantum row counts only quantum families

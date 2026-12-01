@@ -1,0 +1,33 @@
+id: "SL-7253"
+title: "Decoy (PQC-washing): ML-KEM name on createECDH, Node.js"
+family: "ML-KEM"
+parameter_set: "768"
+role: "n.a."
+form_kind: "api_call"
+language_or_product: "JavaScript / Node.js crypto"
+negative: true
+decoy_class: "pqc_washing"
+literal: "const mlkem768 = crypto.createECDH('secp521r1');"
+context_filename: "mlkem.js"
+context_template: |
+  const crypto = require('node:crypto');
+
+  const mlkem768 = crypto.createECDH('secp521r1');
+  mlkem768.generateKeys();
+expected:
+  family: "ML-KEM"
+  role: "key_establishment"
+  size: "undetermined"
+source:
+  - url: "https://nodejs.org/api/crypto.html"
+    section: "crypto.createECDH(curveName); class ECDH example"
+    read_at: "2026-11-05"
+    quote: "const alice = createECDH('secp521r1');"
+  - url: "https://csrc.nist.gov/pubs/fips/203/final"
+    section: "FIPS 203, Abstract"
+    read_at: "2026-12-01"
+    quote: "This standard specifies a key-encapsulation mechanism called ML-KEM."
+status: "verified-source"
+added_by: "Stanimir Tenev (Elkan Electronic)"
+added_at: "2026-12-01"
+notes: "PQC-washing: the names say ML-KEM, the code is ECDH on secp521r1, a classical use. Reporting the classical algorithm is correct; reporting ML-KEM (or any post-quantum family) as a use is the false alarm. The file contains no post-quantum code. The decoy class follows the PQC-washing cases of QCI's CBOM-Benchmark (Apache-2.0; pq_washing.py, PqWashing.java): identifiers and documentation claim a post-quantum algorithm, the code is classical."

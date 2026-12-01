@@ -83,7 +83,7 @@
     },
     "decoy_class": {
       "description": "Required when negative is true.",
-      "enum": ["ban_list", "comment", "log_string", "switch_off", "removal_list", "legacy_verify_only"]
+      "enum": ["ban_list", "comment", "log_string", "switch_off", "removal_list", "legacy_verify_only", "pqc_washing"]
     },
     "row_kind": {
       "description": "form (the default when absent): a way an algorithm is named. defect: a misuse; context_template is the wrong code, right_template the fixed one.",
