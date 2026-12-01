@@ -124,6 +124,12 @@ broken down by `form_kind`, family and language or product.
   Misuse that depends on data flow across functions or files (a key that reaches
   `Cipher.init` from a constant three calls away, an IV reused across messages at run
   time) is not in the catalogue.
+- **Only algorithms named on the literal's line.** Each row names its algorithm on one line, as
+  a literal or as a named platform constant (`KeyProperties.KEY_ALGORITHM_RSA`). A call site whose
+  algorithm arrives from the caller, a file or a header is not in the catalogue: part of what the
+  taxonomy in *What Runs vs. What Could Run* (Zenodo, 2026,
+  [10.5281/zenodo.24063103](https://doi.org/10.5281/zenodo.24063103)) calls context-dependent (L3),
+  where the code does not bound the set of values.
 - **Role and key size are reported beside the outcome**, not folded into it.
 - **Hybrids are scored on the post-quantum half only.** The 54 positive rows marked hybrid in
   their notes (TLS groups such as X25519MLKEM768, SSH `mlkem768x25519-sha256` and
@@ -161,7 +167,10 @@ the same class in those benchmarks.
 **Known not covered in v0.3:** misuse that needs data flow (see above); families with no
 entry in the vocabulary yet (Streamlined NTRU Prime, pre-standard Kyber names, SM2/SM3/SM4,
 GOST, Blowfish, IDEA, bcrypt/scrypt/Argon2); vendor network configuration beyond a few
-FortiOS, Junos, Cisco IOS XE, MikroTik and F5 lines; binaries and archives.
+FortiOS, Junos, Cisco IOS XE, MikroTik and F5 lines; binaries and archives; what is inside an HSM
+(the catalogue has the PKCS#11 and cloud KMS calls that name a mechanism or key spec, not the keys
+an HSM holds); lockfiles and transitive dependencies (only direct declarations of single-family
+libraries are rows).
 
 ## A row
 
@@ -607,7 +616,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one row per pull request, a pr
 source with section and date read, a template that parses, and a decoy where one is
 natural. CI checks the schema and the template syntax. **A row is never rejected because a
 scanner — including the initiator's — does not recognise it**; the qrp-mcp run in CI is
-informational only. Every row needs **two reviewers** before it is merged. A row found to
+informational only. Today the maintainer checks every row against its source before it is
+merged; no row has yet had a second, independent reviewer (`reviewed_by` is empty on all rows),
+and such reviews are sought. A row found to
 be wrong is **withdrawn, not deleted**: it stays with `status: withdrawn`, the reason and
 the date, so that what the catalogue once claimed remains on record.
 

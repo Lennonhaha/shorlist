@@ -62,10 +62,14 @@ template from another benchmark only when its licence allows it, and cite it in 
 
 ## Review
 
-- Every row needs **two approving reviewers** other than its author before it is merged.
-  Reviewers check the source (does it say what the row says?), the template (is it
-  minimal, does it contain nothing else?), and `expected`.
-- Reviewers add themselves to `reviewed_by`.
+- **What happens today:** the maintainer checks every row against its source before it is
+  merged (does the source say what the row says, is the template minimal, is `expected`
+  right?), and for rows written in the project a script also checks that each `quote` is on
+  the cited page. No row has yet had a reviewer other than that, so no row carries
+  `reviewed_by`.
+- **What we are after:** two reviewers other than the author for every row. Reviewers check the
+  source, the template and `expected`, as above, and add themselves to `reviewed_by`. Reviews
+  of rows already merged are welcome.
 - The initiator's affiliation (see *Conflict of interest* in the README) is not a reason to
   accept or to reject a row. Reviews from people unaffiliated with it are sought on purpose.
 
